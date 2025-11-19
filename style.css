@@ -119,7 +119,7 @@ nav{
     transform: translateY(-500px);
     width: 100%;
     height: auto;
-    backdrop-filter: blur(1px) brightness(40%);
+    backdrop-filter: brightness(40%);
     box-shadow: 0 0 20px black;
     transition: 0.3s linear;
 }
