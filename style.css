@@ -663,3 +663,141 @@ nav{
                 grid-template-columns: 1fr;
             }
         }
+        /* ============================================= */
+/*   MOBILE FIXES – ADD THIS AT THE END OF style.css   */
+/* ============================================= */
+
+/* 1. Fix video background on mobile (performance + black screen fix) */
+@media (max-width: 768px) {
+    .back-vid {
+        display: none !important;                /* Turn off heavy video on phones */
+    }
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url('images/galaxy-poster.jpg') center/cover no-repeat; /* ← create a small blurred poster image */
+        background-color: #000;
+        z-index: -1;
+    }
+    /* If you don’t have poster image yet, just use a dark gradient fallback */
+    body::before {
+        background: linear-gradient(135deg, #1a0033, #000);
+    }
+}
+
+/* 2. Fix navigation – make hamburger work perfectly */
+.hamburg { display: block !important; }
+@media (max-width: 900px) {
+    .nav-container .links { display: none !important; }
+    .hamburg { display: block !important; }
+}
+
+/* Make dropdown menu mobile-friendly */
+.dropdown {
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+}
+.dropdown.active {
+    transform: translateY(0);
+}
+.dropdown .links {
+    display: flex !important;
+    flex-direction: column;
+    padding-top: 80px;
+}
+.dropdown .links a {
+    font-size: 1.8rem !important;
+    padding: 1.2rem !important;
+    text-align: center;
+}
+
+/* 3. Home section – better on small screens */
+@media (max-width: 900px) {
+    #home {
+        padding: 120px 5% 5% !important;
+        text-align: center;
+    }
+    .main-container {
+        flex-direction: column !important;
+    }
+    .content h1 {
+        font-size: 2.8rem !important;
+    }
+    .typewriter {
+        font-size: 1.6rem !important;
+    }
+    .profile-photo-container {
+        width: 220px !important;
+        height: 220px !important;
+        margin: 0 auto;
+    }
+    .social-links i {
+        font-size: 2rem !important;
+    }
+}
+
+/* 4. Table of Contents – 1 column on mobile */
+@media (max-width: 900px) {
+    .toc-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* 5. Lecture cards – stack columns */
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .lecture {
+        padding: 2rem !important;
+    }
+    .lecture-title {
+        font-size: 1.6rem !important;
+    }
+}
+
+/* 6. Image grid – smaller & responsive */
+@media (max-width: 900px) {
+    .image-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+    }
+    .image-container {
+        height: 160px !important;
+    }
+}
+
+/* 7. Image viewer – touch-friendly */
+.image-viewer {
+    padding: 20px;
+}
+.viewed-image {
+    max-width: 95vw !important;
+    max-height: 80vh !important;
+}
+.close-viewer {
+    font-size: 3rem !important;
+    width: 60px;
+    height: 60px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+/* 8. Footer – stack on mobile */
+@media (max-width: 900px) {
+    .footer-content {
+        flex-direction: column !important;
+        text-align: center;
+    }
+}
+
+/* 9. Extra small phones (iPhone SE, etc.) */
+@media (max-width: 480px) {
+    .content h1 { font-size: 2.3rem !important; }
+    .typewriter { font-size: 1.4rem !important; }
+    .btn { padding: 0.9rem 1.8rem !important; font-size: 1rem !important; }
+    nav { height: 60px; }
+    .logo { font-size: 1.4rem !important; }
+}
