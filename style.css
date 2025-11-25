@@ -9,9 +9,9 @@
     --success: #00b894;        
     --warning: #fdcb6e;
     --background: #000; /* Dark for video bg */                
-    --card: rgba(255, 255, 255, 0.1);        
+    --card: rgba(0, 0, 0, 0.8);  /* Increased opacity for better readability, changed to dark for contrast */
     --text: #fff;        
-    --border: rgba(255, 255, 255, 0.2);        
+    --border: rgba(255, 255, 255, 0.3);  /* Slightly increased border opacity */       
 }        
 * {
   margin: 0;
@@ -27,6 +27,7 @@ body {
   overflow-y: auto;
   padding: 0;
   background: var(--background);
+  color: var(--text);
 }
 .back-vid {
   position: fixed;
@@ -66,7 +67,7 @@ nav{
     height: 70px;
     position: sticky;
     top: 0;
-    background: #00000054;
+    background: rgba(0,0,0,0.7);
     backdrop-filter: blur(10px);
     z-index: 1000;
     display: flex;
@@ -187,6 +188,7 @@ nav{
             font-size: 3.5rem;
             margin-bottom: 1rem;
             color: var(--white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .content h1 span {
@@ -198,6 +200,7 @@ nav{
             font-size: 2rem;
             margin: 1rem 0;
             color: var(--white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .typewriter span {
@@ -211,7 +214,9 @@ nav{
             color: var(--white);
             margin: 1rem 0;
             opacity: 0.9;
+            opacity: 1;
             line-height: 1.5;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         .social-links {
@@ -282,7 +287,7 @@ nav{
 /* Table of Contents */
         #toc {
             padding: 5rem 10%;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(10px);
         }
 
@@ -312,7 +317,7 @@ nav{
 
         .toc-item:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(183, 17, 224, 0.2);
+            box-shadow: 0 15px 30px #892be270;
             border-color: var(--purple);
         }
 
@@ -320,11 +325,13 @@ nav{
             font-size: 1.2rem;
             margin-bottom: 0.5rem;
             color: var(--light-purple);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         .toc-item p {
             font-size: 0.9rem;
-            opacity: 0.8;
+            opacity: 1;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         /* Lecture Sections */
@@ -353,6 +360,7 @@ nav{
         .lecture-title {
             font-size: 2rem;
             color: var(--purple);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .attendance {
@@ -381,13 +389,23 @@ nav{
 
         .learned,
         .notes {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(0,0,0,0.4);
             padding: 1.5rem;
             border-radius: 15px;
             border: 1px solid var(--border);
             color: var(--white);
         }
+        .learned h3,
+        .notes h3 {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
 
+        .learned p,
+        .notes p {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            margin-bottom: 0.75rem;  
+            line-height: 1.6;  
+            }
         .subtopic {
             margin-top: 2rem;
             padding-top: 1.5rem;
@@ -397,6 +415,7 @@ nav{
         .subtopic h3 {
             color: var(--light-purple);
             margin-bottom: 1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         .image-grid {
@@ -443,6 +462,7 @@ nav{
             padding: 5px;
             font-size: 0.8rem;
             text-align: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
         }
 
         /* Fullscreen Image Viewer */
@@ -541,7 +561,7 @@ nav{
 }
         /* Footer */
         footer {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.9);
             color: var(--white);
             padding: 3rem 10%;
             margin-top: 4rem;
@@ -566,6 +586,7 @@ nav{
             color: var(--light-purple);
             position: relative;
             padding-bottom: 10px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         .footer-section h3::after {
@@ -625,7 +646,8 @@ nav{
             padding-top: 2rem;
             margin-top: 2rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
-            opacity: 0.8;
+           opacity: 1; 
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
 
         /* Animations */
@@ -653,9 +675,9 @@ nav{
                 gap: 2rem;
             }
 
- .content {
-      width: 100%;
-    }
+            .content {
+                width: 100%;
+             }
 
             .profile-photo-container {
                 width: 250px;
@@ -695,8 +717,11 @@ nav{
     body::before {
         content: "";
         position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: url('images/galaxy-poster.jpg') center/cover no-repeat; /* ← create a small blurred poster image */
+        top: 0;
+        left: 0; 
+        right: 0; 
+        bottom: 0;
+        background: url('images/galaxy.mp4') center/cover no-repeat; /* ← create a small blurred poster image */
         background-color: #000;
         z-index: -1;
     }
