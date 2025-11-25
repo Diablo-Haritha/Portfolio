@@ -1,14 +1,68 @@
-// Simple Typewriter Effect
-const text = "Bsc(Hons) Information Technology";
+// Advanced Typewriter Effect with Multiple Texts and Delete Animation
+const texts = [
+    "BSc IT Undergraduate",
+    "Full-Stack Developer",
+    "UI/UX Designer",
+    "Software Developer",
+    "Web Designer",
+    "Tech Enthusiast"
+];
 const typewriterElement = document.querySelector('.typewriter-text');
-let i = 0;
+const cursorElement = document.querySelector('.typewriter label'); // Assuming the <label>|</label> is the cursor
+let textIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typingSpeed = 100;
+let deletingSpeed = 50;
+let pauseDuration = 2000; // Pause before deleting
+
 function typeWriter() {
-    if (i < text.length) {
-        typewriterElement.innerHTML += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 100);
+    const currentText = texts[textIndex];
+    
+    if (isDeleting) {
+        // Deleting phase
+        if (charIndex > 0) {
+            typewriterElement.innerHTML = currentText.substring(0, charIndex - 1);
+            charIndex--;
+            setTimeout(typeWriter, deletingSpeed);
+        } else {
+            // Move to next text after deleting
+            isDeleting = false;
+            textIndex = (textIndex + 1) % texts.length;
+            setTimeout(typeWriter, typingSpeed);
+        }
+    } else {
+        // Typing phase
+        if (charIndex < currentText.length) {
+            typewriterElement.innerHTML = currentText.substring(0, charIndex + 1);
+            charIndex++;
+            setTimeout(typeWriter, typingSpeed);
+        } else {
+            // Pause after typing, then start deleting
+            setTimeout(() => {
+                isDeleting = true;
+                setTimeout(typeWriter, deletingSpeed);
+            }, pauseDuration);
+        }
     }
+    
+    // Blink the cursor
+    cursorElement.style.animation = 'blink 0.7s infinite';
 }
+
+// Add CSS for blinking cursor if not already present
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+`;
+document.head.appendChild(style);
+
+// Start the typewriter effect
+typeWriter();
 
 // Mobile Menu Toggle
 function toggleMenu() {
