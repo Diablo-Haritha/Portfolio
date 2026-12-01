@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechShelf – Tech gear, fairly priced</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="#home" aria-label="TechShelf home">Tech<i>Shelf</i></a>
+    <form class="search" role="search" onsubmit="return doSearch(event)">
+      <input id="q" type="search" placeholder="Search laptops, GPUs, headsets…" aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+    <div class="icons">
+      <a class="ib" href="#shop" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg><span class="badge" id="wcount" hidden>0</span></a>
+      <a class="ib" href="#login" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+      <a class="ib" href="#cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.500 12h11L21 8H6"/><circle cx="9" cy="20" r="1.200"/><circle cx="17" cy="20" r="1.200"/></svg><span class="badge" id="ccount">0</span></a>
+    </div>
+  </div>
+  <nav class="cats" id="catnav" aria-label="Categories"></nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="logo" style="font-size:24px">Tech<i style="color:#6f9bff">Shelf</i></div>
+        <p style="color:var(--dark-muted);margin-top:10px;font-size:15px">Kurunegala, Sri Lanka<br>+94 76 290 7982</p>
+        <form class="news" onsubmit="event.preventDefault();toast('Subscribed. Watch your inbox.');this.reset()"><input type="email" required placeholder="Email for deals" aria-label="Email"><button>Subscribe</button></form>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#home">About us</a></li><li><a href="#home">Delivery information</a></li><li><a href="#home">Privacy policy</a></li><li><a href="#home">Terms &amp; conditions</a></li></ul></div>
+      <div><h4>My account</h4><ul><li><a href="#login">Sign in</a></li><li><a href="#home">My wishlist</a></li><li><a href="#home">Track my order</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#home">Contact us</a></li><li><a href="#home">Help centre</a></li></ul>
+        <div class="badges" style="margin-top:14px"><span>App Store</span><span>Google Play</span></div>
+        <div class="badges" style="margin-top:8px"><span>Visa</span><span>Mastercard</span></div></div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> TechShelf. All rights reserved.</span><span>Secure payments</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
