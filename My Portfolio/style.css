@@ -164,6 +164,12 @@ a {
   transition: color .2s ease, border-color .2s ease, transform .2s var(--ease-out);
 }
 
+.socials a img{
+  width:20px;
+  height:20px;
+  display:block;
+}
+
 .socials a:hover {
   color: var(--accent-text);
   border-color: var(--accent);
@@ -483,7 +489,10 @@ h2 i {
   font-size: 15px;
   background: #1c1c1c;
   flex: none;
+  overflow:hidde;
 }
+
+.tool .ico img{width:20px;height:20px;object-fit:contain;display:block}
 
 .tool b {
   display: block;
