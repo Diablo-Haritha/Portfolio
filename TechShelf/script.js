@@ -33,6 +33,29 @@ const CATEGORIES = [
   ["wearables", "Wearables"]
 ];
 
+const IMG={
+  1:"images/1.jpg",
+  2:"images/2.jpg",
+  3:"images/3.jpg",
+  4:"images/4.jpg",
+  5:"images/5.jpg",
+  6:"images/6.jpg",
+  7:"images/7.jpg",
+  8:"images/8.jpg",
+  9:"images/9.jpg",
+  10:"images/10.jpg",
+  11:"images/11.jpg",
+  12:"images/12.jpg",
+  13:"images/13.jpg",
+  14:"images/14.jpg"
+  
+};
+function pic(p){
+  return IMG[p.id]
+    ? `<img src="${IMG[p.id]}" alt="${p.name}" loading="lazy">`
+    : mono(p.brand);
+}
+
 const ICONS = {
   laptops: '<path d="M5 6h14v9H5zM3 18h18"/>',
   gaming: '<rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 11v3M6.500 12.500h3M16 12h.01M18 13.500h.01"/>',
@@ -75,7 +98,7 @@ function productCard(p) {
       <button class="heart ${wishlist.has(p.id) ? "on" : ""}" aria-label="Save to wishlist" onclick="toggleHeart(${p.id}, this)">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>
       </button>
-      <a href="#product-${p.id}" class="thumb" aria-label="${p.name}">${mono(p.brand)}</a>
+      <a href="#product-${p.id}" class="thumb" aria-label="${p.name}">${pic(p)}</a>
       <div class="brand">${p.brand}</div>
       <h3><a href="#product-${p.id}">${p.name}</a></h3>
       ${stars(p.rating)}

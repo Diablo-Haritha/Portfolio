@@ -1,0 +1,860 @@
+/* ==========================================================================
+   Portfolio Stylesheet
+   1. Tokens & Reset
+   2. Page Layout & Scroll Indicators
+   3. Profile Card
+   4. Hero, Stats & Timeline Items
+   5. Projects
+   6. Tools
+   7. Contact
+   8. Footer
+   9. Motion & Reduced Motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens & Reset
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #000;
+  --card: #111;
+  --line: #1f1f1f;
+  --chip: #222;
+  --field: #141414;
+  --text: #fff;
+  --muted: #a3a3a3;
+  --accent: #3b82f6;
+  --accent-text: #60a5fa;
+  --accent-btn: #2563eb;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for all UI motion */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.55 'Space Grotesk', system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Page Layout & Scroll Indicators
+   -------------------------------------------------------------------------- */
+.page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 40px 0;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 50;
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Profile Card
+   -------------------------------------------------------------------------- */
+.profile {
+  position: sticky;
+  top: 100px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 12px;
+  text-align: center;
+}
+
+.profile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #1a1a1a;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #161616;
+  font-size: 13px;
+}
+
+.dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 2s ease-out infinite;
+}
+
+.name {
+  margin: 14px 0 12px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.socials a {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #161616;
+  font-size: 12px;
+  color: #d4d4d4;
+  transition: color .2s ease, border-color .2s ease, transform .2s var(--ease-out);
+}
+
+.socials a:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  font: 500 13px 'Space Grotesk', sans-serif;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .12s var(--ease-out), background-color .15s ease;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn-dark {
+  background: var(--chip);
+}
+
+.btn-dark:hover {
+  background: #2c2c2c;
+}
+
+.btn-accent {
+  background: var(--accent-btn);
+}
+
+.btn-accent:hover {
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero, Stats & Timeline Items
+   -------------------------------------------------------------------------- */
+main {
+  min-width: 0;
+  padding-top: 48px;
+}
+
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d4d4d4;
+  font-size: 16px;
+}
+
+h1 {
+  margin: 12px 0 14px;
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+h1 .role {
+  display: block;
+  color: var(--accent-text);
+  min-height: 1.2em;
+}
+
+.lead {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0 0;
+  text-align: center;
+}
+
+.stats b {
+  display: block;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.stats span {
+  font-size: 13px;
+  color: #d4d4d4;
+}
+
+section {
+  margin-top: 56px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+h2 i {
+  font-size: 17px;
+  color: #d4d4d4;
+}
+
+.stack {
+  display: grid;
+  gap: 8px;
+}
+
+.item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edu .who {
+  display: block;
+}
+
+.who i,
+.who .logo {
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+}
+
+.who b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.who small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.date {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--chip);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.item p {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: #d4d4d4;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   5. Projects
+   -------------------------------------------------------------------------- */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  transition: transform .2s var(--ease-out), border-color .2s ease;
+}
+
+.project[hidden] {
+  display: none;
+}
+
+.thumb {
+  aspect-ratio: 2 / 1;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -.5px;
+  color: rgba(255, 255, 255, .9);
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s var(--ease-out);
+}
+
+.t1 { background: linear-gradient(135deg, #1e3a8a, #38bdf8); }
+.t2 { background: linear-gradient(135deg, #312e81, #a78bfa); }
+.t3 { background: linear-gradient(135deg, #0f766e, #5eead4); }
+.t4 { background: linear-gradient(135deg, #0c4a6e, #0ea5e9); }
+.t5 { background: linear-gradient(135deg, #7c2d12, #fb923c); }
+.t6 { background: linear-gradient(135deg, #14532d, #4ade80); }
+
+.project-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px 2px;
+}
+
+.project-foot b {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.project-foot small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.go {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #1a1a1a;
+  font-size: 11px;
+  color: #d4d4d4;
+  transition: background .2s, color .2s;
+}
+
+.go:hover {
+  background: var(--accent-btn);
+  color: #fff;
+}
+
+.go:active {
+  transform: scale(.97);
+}
+
+.go i {
+  display: inline-block;
+  transition: transform .2s var(--ease-out);
+}
+
+.more {
+  display: block;
+  margin: 16px auto 0;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--chip);
+  color: #fff;
+  font: 500 13px 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  transition: transform .12s var(--ease-out), background-color .15s ease;
+}
+
+.more:hover {
+  background: #2c2c2c;
+}
+
+.more:active {
+  transform: scale(.97);
+}
+
+/* --------------------------------------------------------------------------
+   6. Tools ("Stakes")
+   -------------------------------------------------------------------------- */
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.tool .ico {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #1c1c1c;
+  flex: none;
+}
+
+.tool b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.tool small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. Contact
+   -------------------------------------------------------------------------- */
+.contact-title {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.info i {
+  color: var(--accent-text);
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+}
+
+.info small {
+  display: block;
+  font-size: 12px;
+  color: #d4d4d4;
+}
+
+.info span {
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 9px 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #fff;
+  font: 14px 'Space Grotesk', sans-serif;
+  transition: border-color .15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b6b6b;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+form .btn {
+  padding: 11px;
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer
+   -------------------------------------------------------------------------- */
+footer {
+  margin-top: 64px;
+  padding: 14px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+
+.sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sign img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #222;
+}
+
+.sign span {
+  font: 32px/1 'Mrs Saint Delafield';
+  color: #d4d4d4;
+}
+
+/* --------------------------------------------------------------------------
+   9. Motion & Reduced Motion
+   Rules: transform + opacity only, strong ease-out, hover gated to real
+   pointers. Entrance and reveal are one-shot; hover/press are <= 200ms.
+   -------------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ping {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Page-load entrance (staggered 70ms) */
+.profile,
+.hello,
+h1,
+.lead,
+.stats {
+  animation: rise .5s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.profile { --i: 0; }
+.hello { --i: 1; }
+h1 { --i: 2; }
+.lead { --i: 3; }
+.stats { --i: 4; }
+
+/* Scroll reveal (toggled by js/main.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .45s var(--ease-out), transform .45s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover feedback gated to fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .socials a:hover {
+    transform: translateY(-2px);
+  }
+
+  .project:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .project:hover .go i {
+    transform: translate(2px, -2px);
+  }
+
+  .project:hover .thumb img {
+    transform: scale(1.04);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 999px) {
+  .page {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 24px;
+  }
+
+  .profile {
+    position: static;
+    display: grid;
+    grid-template-columns: 152px 1fr;
+    grid-template-areas:
+      "img status"
+      "img name"
+      "img soc"
+      "img act";
+    align-content: center;
+    column-gap: 20px;
+    text-align: left;
+    border-radius: 20px;
+  }
+
+  .profile img {
+    grid-area: img;
+    aspect-ratio: 1;
+    height: 100%;
+    align-self: stretch;
+  }
+
+  .status {
+    grid-area: status;
+    justify-self: start;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .name {
+    grid-area: name;
+    margin: 10px 0;
+  }
+
+  .socials {
+    grid-area: soc;
+    justify-content: flex-start;
+  }
+
+  .actions {
+    grid-area: act;
+    justify-content: flex-start;
+    align-self: start;
+  }
+
+  .btn {
+    flex: none;
+    padding: 8px 14px;
+  }
+
+  main {
+    padding-top: 28px;
+  }
+
+  h1 .role {
+    display: block;
+  }
+}
+
+@media (max-width: 599px) {
+  .page {
+    padding: 16px 16px 0;
+  }
+
+  .profile {
+    display: block;
+    text-align: center;
+  }
+
+  .profile img {
+    aspect-ratio: 1;
+    height: auto;
+  }
+
+  .status {
+    margin-top: 14px;
+  }
+
+  .name {
+    margin: 12px 0;
+  }
+
+  .socials,
+  .actions {
+    justify-content: center;
+  }
+
+  .actions {
+    margin-top: 12px;
+  }
+
+  .btn {
+    flex: 1;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+    gap: 20px 8px;
+  }
+
+  .grid2,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exp .item-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item p {
+    font-size: 14px;
+  }
+
+  .contact-grid {
+    gap: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Reduced Motion
+   Fewer and gentler, not zero: keep fades, drop movement and loops.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .profile,
+  .hello,
+  h1,
+  .lead,
+  .stats {
+    animation-name: fade;
+    animation-duration: .3s;
+  }
+
+  .reveal {
+    transform: none;
+  }
+
+  .dot::after,
+  .progress {
+    display: none;
+  }
+
+  .btn:active,
+  .more:active,
+  .go:active {
+    transform: none;
+  }
+}
