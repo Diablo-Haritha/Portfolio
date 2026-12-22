@@ -1,2226 +1,473 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Triplo — Explore Beyond</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
-    <style>
-        /* =========================================================
-           VARIABLES
-        ========================================================= */
-
-        :root {
-            --bg-main: #060b09;
-            --bg-secondary: #0a110e;
-            --bg-card: #111b16;
-            --bg-soft: #15211b;
-
-            --accent: #1eb550;
-            --accent-dark: #169240;
-            --accent-light: #55dc7d;
-
-            --text: #ffffff;
-            --text-soft: #d6ded9;
-            --text-muted: #91a098;
-
-            --border: rgba(255, 255, 255, 0.08);
-            --border-soft: rgba(255, 255, 255, 0.05);
-
-            --shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-
-            --radius-sm: 10px;
-            --radius-md: 16px;
-            --radius-lg: 22px;
-
-            --container: 1180px;
-
-            --font: "Poppins", sans-serif;
-        }
-
-
-        /* =========================================================
-           RESET
-        ========================================================= */
-
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--bg-main);
-            color: var(--text);
-            font-family: var(--font);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        img {
-            display: block;
-            width: 100%;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-
-        /* =========================================================
-           GLOBAL
-        ========================================================= */
-
-        .container {
-            width: min(100% - 40px, var(--container));
-            margin-inline: auto;
-        }
-
-        section {
-            position: relative;
-        }
-
-        .section-padding {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            max-width: 600px;
-            margin: 0 auto 45px;
-            text-align: center;
-        }
-
-        .section-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            color: var(--accent-light);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .section-header h2 {
-            margin-bottom: 12px;
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            line-height: 1.15;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-
-        /* =========================================================
-           BUTTONS
-        ========================================================= */
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-
-            min-height: 48px;
-            padding: 0 22px;
-
-            border: 1px solid transparent;
-            border-radius: 999px;
-
-            background: var(--accent);
-            color: #fff;
-
-            font-size: 13px;
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition:
-                background 0.3s ease,
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
-        }
-
-        .btn:hover {
-            background: var(--accent-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(30, 181, 80, 0.18);
-        }
-
-        .btn-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-
-            min-height: 48px;
-            padding: 0 22px;
-
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 999px;
-
-            background: rgba(255, 255, 255, 0.04);
-            color: #fff;
-
-            font-size: 13px;
-            font-weight: 500;
-
-            cursor: pointer;
-
-            backdrop-filter: blur(10px);
-
-            transition:
-                background 0.3s ease,
-                border-color 0.3s ease,
-                transform 0.3s ease;
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.35);
-            transform: translateY(-2px);
-        }
-
-
-        /* =========================================================
-           HEADER
-        ========================================================= */
-
-        header {
-            position: fixed;
-            inset: 0 0 auto;
-            z-index: 1000;
-
-            padding: 18px 0;
-
-            background: rgba(6, 11, 9, 0.72);
-            border-bottom: 1px solid transparent;
-
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-
-            transition:
-                padding 0.3s ease,
-                background 0.3s ease,
-                border-color 0.3s ease;
-        }
-
-        header.scrolled {
-            padding: 12px 0;
-            background: rgba(6, 11, 9, 0.92);
-            border-color: var(--border);
-        }
-
-        .nav-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            color: #fff;
-
-            font-size: 21px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .logo i {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            position: relative;
-
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:not(.nav-btn)::after {
-            content: "";
-
-            position: absolute;
-            left: 0;
-            bottom: -7px;
-
-            width: 0;
-            height: 2px;
-
-            background: var(--accent);
-            border-radius: 10px;
-
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-btn {
-            min-height: 40px;
-            padding: 0 19px;
-        }
-
-        .hamburger {
-            display: none;
-
-            width: 42px;
-            height: 42px;
-
-            align-items: center;
-            justify-content: center;
-
-            border: 1px solid var(--border);
-            border-radius: 50%;
-
-            background: rgba(255, 255, 255, 0.04);
-
-            color: #fff;
-
-            cursor: pointer;
-        }
-
-
-        /* =========================================================
-           HERO
-        ========================================================= */
-
-        .hero {
-            min-height: 100vh;
-
-            display: flex;
-            align-items: center;
-
-            padding: 140px 0 100px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(6, 11, 9, 0.98) 0%,
-                    rgba(6, 11, 9, 0.8) 46%,
-                    rgba(6, 11, 9, 0.3) 100%
-                ),
-                url("https://picsum.photos/1920/1080?nature")
-                center / cover no-repeat;
-        }
-
-        .hero::after {
-            content: "";
-
-            position: absolute;
-            inset: auto 0 0;
-
-            height: 180px;
-
-            background: linear-gradient(
-                to bottom,
-                transparent,
-                var(--bg-main)
-            );
-
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            align-items: center;
-            gap: 80px;
-        }
-
-        .hero-text {
-            max-width: 650px;
-        }
-
-        .hero-number {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            margin-bottom: 16px;
-
-            color: var(--accent-light);
-
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
-        }
-
-        .hero-number::before {
-            content: "";
-
-            width: 34px;
-            height: 1px;
-
-            background: var(--accent);
-        }
-
-        .hero-text h1 {
-            margin-bottom: 24px;
-
-            font-size: clamp(3rem, 7vw, 5.8rem);
-            line-height: 0.98;
-            letter-spacing: -3px;
-
-            text-transform: uppercase;
-        }
-
-        .hero-text h1 span {
-            color: var(--accent);
-        }
-
-        .hero-text > p {
-            max-width: 560px;
-
-            margin-bottom: 32px;
-
-            color: var(--text-soft);
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        .hero-buttons {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            flex-wrap: wrap;
-        }
-
-
-        /* Hero destination cards */
-
-        .hero-cards {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 14px;
-        }
-
-        .h-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-
-            width: min(100%, 330px);
-            margin-left: auto;
-
-            padding: 11px;
-
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: var(--radius-md);
-
-            background: rgba(255, 255, 255, 0.075);
-
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-
-            box-shadow: var(--shadow);
-
-            transition:
-                transform 0.3s ease,
-                background 0.3s ease;
-        }
-
-        .h-card:hover {
-            transform: translateX(-8px);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .h-card img {
-            width: 66px;
-            height: 66px;
-
-            flex-shrink: 0;
-
-            border-radius: 10px;
-            object-fit: cover;
-        }
-
-        .h-card h4 {
-            margin-bottom: 3px;
-
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .h-card p {
-            color: var(--text-muted);
-            font-size: 11px;
-        }
-
-
-        /* =========================================================
-           TOP DESTINATIONS
-        ========================================================= */
-
-        .top-destinations {
-            background: var(--bg-main);
-        }
-
-        .dest-slider {
-            display: flex;
-            gap: 18px;
-
-            overflow-x: auto;
-
-            padding: 4px 3px 15px;
-
-            scrollbar-width: none;
-
-            scroll-snap-type: x mandatory;
-        }
-
-        .dest-slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .dest-card {
-            position: relative;
-
-            flex: 0 0 270px;
-
-            height: 360px;
-
-            overflow: hidden;
-
-            border-radius: var(--radius-lg);
-
-            scroll-snap-align: start;
-
-            box-shadow: var(--shadow);
-        }
-
-        .dest-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-
-            transition: transform 0.5s ease;
-        }
-
-        .dest-card::after {
-            content: "";
-
-            position: absolute;
-            inset: 0;
-
-            background: linear-gradient(
-                to top,
-                rgba(0, 0, 0, 0.82),
-                rgba(0, 0, 0, 0.1) 65%,
-                transparent
-            );
-        }
-
-        .dest-card:hover img {
-            transform: scale(1.06);
-        }
-
-        .dest-info {
-            position: absolute;
-            left: 18px;
-            right: 18px;
-            bottom: 18px;
-            z-index: 2;
-        }
-
-        .dest-index {
-            margin-bottom: 5px;
-
-            color: var(--accent-light);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        .dest-info h3 {
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-
-        /* =========================================================
-           EXCURSION
-        ========================================================= */
-
-        .excursion {
-            background: var(--bg-secondary);
-        }
-
-        .excursion-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            align-items: center;
-            gap: 80px;
-        }
-
-        .ex-text {
-            max-width: 480px;
-        }
-
-        .ex-text .section-tag {
-            margin-bottom: 12px;
-        }
-
-        .ex-text h2 {
-            margin-bottom: 18px;
-
-            font-size: clamp(2rem, 4vw, 3rem);
-            line-height: 1.12;
-        }
-
-        .ex-text p {
-            margin-bottom: 24px;
-
-            color: var(--text-muted);
-
-            font-size: 14px;
-            line-height: 1.85;
-        }
-
-        .route-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-
-            color: var(--accent-light);
-
-            font-size: 13px;
-            font-weight: 600;
-
-            transition: gap 0.3s ease;
-        }
-
-        .route-link:hover {
-            gap: 13px;
-        }
-
-        .ex-images {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .ex-images img {
-            height: 190px;
-
-            border-radius: var(--radius-md);
-
-            object-fit: cover;
-
-            transition: transform 0.35s ease;
-        }
-
-        .ex-images img:hover {
-            transform: translateY(-4px);
-        }
-
-        .ex-images img:first-child {
-            grid-row: span 2;
-            height: 394px;
-        }
-
-
-        /* =========================================================
-           POPULAR DESTINATIONS
-        ========================================================= */
-
-        .pop-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .pop-card {
-            padding: 12px;
-
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-md);
-
-            background: var(--bg-card);
-
-            transition:
-                transform 0.3s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
-        }
-
-        .pop-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(30, 181, 80, 0.25);
-            box-shadow: var(--shadow);
-        }
-
-        .pop-card-image {
-            position: relative;
-            overflow: hidden;
-
-            border-radius: 12px;
-        }
-
-        .pop-card-image img {
-            height: 210px;
-            object-fit: cover;
-
-            transition: transform 0.5s ease;
-        }
-
-        .pop-card:hover .pop-card-image img {
-            transform: scale(1.05);
-        }
-
-        .badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-
-            padding: 5px 9px;
-
-            border-radius: 999px;
-
-            background: rgba(6, 11, 9, 0.72);
-
-            color: #fff;
-
-            font-size: 10px;
-            font-weight: 600;
-
-            backdrop-filter: blur(10px);
-        }
-
-        .pop-card-content {
-            padding: 17px 5px 5px;
-        }
-
-        .pop-card h3 {
-            margin-bottom: 5px;
-
-            font-size: 17px;
-        }
-
-        .pop-loc {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-
-            margin-bottom: 16px;
-
-            color: var(--text-muted);
-
-            font-size: 12px;
-        }
-
-        .pop-loc i {
-            color: var(--accent);
-        }
-
-        .pop-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding-top: 13px;
-
-            border-top: 1px solid var(--border);
-        }
-
-        .price-label {
-            display: block;
-
-            color: var(--text-muted);
-
-            font-size: 10px;
-        }
-
-        .pop-price {
-            color: var(--accent-light);
-
-            font-size: 19px;
-            font-weight: 700;
-        }
-
-        .small-btn {
-            min-height: 38px;
-            padding: 0 15px;
-
-            font-size: 11px;
-        }
-
-
-        /* =========================================================
-           STATS
-        ========================================================= */
-
-        .stats-section {
-            padding-bottom: 100px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 0.7fr 0.7fr 1.6fr;
-            gap: 16px;
-            align-items: stretch;
-        }
-
-        .stat-box,
-        .stats-text {
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-lg);
-
-            background: var(--bg-card);
-        }
-
-        .stat-box {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-
-            min-height: 220px;
-
-            text-align: center;
-        }
-
-        .stat-box h2 {
-            margin-bottom: 4px;
-
-            color: var(--accent-light);
-
-            font-size: 38px;
-            line-height: 1;
-        }
-
-        .stat-box p {
-            color: var(--text-muted);
-            font-size: 12px;
-        }
-
-        .stats-text {
-            padding: 28px;
-
-            overflow: hidden;
-        }
-
-        .stats-text h3 {
-            margin-bottom: 7px;
-
-            font-size: 20px;
-        }
-
-        .stats-text p {
-            margin-bottom: 17px;
-
-            color: var(--text-muted);
-
-            font-size: 13px;
-        }
-
-        .stats-text img {
-            height: 115px;
-
-            border-radius: 12px;
-
-            object-fit: cover;
-        }
-
-
-        /* =========================================================
-           FAQ
-        ========================================================= */
-
-        .faq-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 70px;
-            align-items: center;
-        }
-
-        .faq-item {
-            overflow: hidden;
-
-            margin-bottom: 11px;
-
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-
-            background: var(--bg-card);
-        }
-
-        .faq-question {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-
-            padding: 18px 20px;
-
-            cursor: pointer;
-
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .faq-question i {
-            color: var(--text-muted);
-
-            transition:
-                transform 0.3s ease,
-                color 0.3s ease;
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-
-            padding: 0 20px;
-
-            color: var(--text-muted);
-
-            font-size: 12px;
-            line-height: 1.8;
-
-            transition:
-                max-height 0.35s ease,
-                padding 0.35s ease;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 180px;
-            padding: 0 20px 18px;
-        }
-
-        .faq-item.active .faq-question i {
-            color: var(--accent);
-            transform: rotate(180deg);
-        }
-
-        .faq-image {
-            overflow: hidden;
-
-            border-radius: var(--radius-lg);
-        }
-
-        .faq-image img {
-            height: 390px;
-            object-fit: cover;
-        }
-
-
-        /* =========================================================
-           FOOTER
-        ========================================================= */
-
-        footer {
-            padding: 70px 0 25px;
-
-            border-top: 1px solid var(--border-soft);
-
-            background: #030605;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 50px;
-
-            padding-bottom: 45px;
-        }
-
-        .footer-brand h3 {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-
-            margin-bottom: 14px;
-
-            color: var(--accent);
-
-            font-size: 19px;
-        }
-
-        .footer-brand p {
-            max-width: 330px;
-
-            color: var(--text-muted);
-
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        .footer-col h4 {
-            margin-bottom: 15px;
-
-            font-size: 13px;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 9px;
-        }
-
-        .footer-col a,
-        .footer-col p {
-            color: var(--text-muted);
-
-            font-size: 12px;
-
-            transition: color 0.3s ease;
-        }
-
-        .footer-col a:hover {
-            color: var(--accent-light);
-        }
-
-        .footer-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
-        }
-
-        .footer-gallery img {
-            height: 64px;
-
-            border-radius: 7px;
-
-            object-fit: cover;
-        }
-
-        .footer-bottom {
-            padding-top: 20px;
-
-            border-top: 1px solid var(--border-soft);
-
-            text-align: center;
-
-            color: #68756e;
-
-            font-size: 11px;
-        }
-
-
-        /* =========================================================
-           RESPONSIVE — TABLET
-        ========================================================= */
-
-        @media (max-width: 992px) {
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 45px;
-            }
-
-            .hero-cards {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .h-card {
-                width: 100%;
-                margin-left: 0;
-            }
-
-            .h-card:hover {
-                transform: translateY(-5px);
-            }
-
-            .excursion-grid {
-                grid-template-columns: 1fr;
-                gap: 45px;
-            }
-
-            .ex-text {
-                max-width: 650px;
-            }
-
-            .pop-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stats-text {
-                grid-column: span 2;
-            }
-
-            .faq-container {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .faq-image img {
-                height: 320px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1.2fr 1fr 1fr;
-            }
-        }
-
-
-        /* =========================================================
-           RESPONSIVE — MOBILE
-        ========================================================= */
-
-        @media (max-width: 768px) {
-
-            .container {
-                width: min(100% - 30px, var(--container));
-            }
-
-            .section-padding {
-                padding: 75px 0;
-            }
-
-            header {
-                padding: 13px 0;
-            }
-
-            .nav-links {
-                position: fixed;
-
-                top: 68px;
-                left: 0;
-
-                width: 100%;
-                height: calc(100vh - 68px);
-
-                padding: 45px 25px;
-
-                flex-direction: column;
-                align-items: flex-start;
-
-                gap: 25px;
-
-                background: rgba(6, 11, 9, 0.98);
-
-                backdrop-filter: blur(18px);
-
-                transform: translateX(100%);
-
-                transition: transform 0.35s ease;
-            }
-
-            .nav-links.active {
-                transform: translateX(0);
-            }
-
-            .nav-links a {
-                font-size: 17px;
-            }
-
-            .nav-btn {
-                width: 100%;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .hero {
-                min-height: auto;
-
-                padding: 130px 0 90px;
-            }
-
-            .hero-text h1 {
-                font-size: clamp(2.8rem, 14vw, 4.5rem);
-                letter-spacing: -2px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .hero-buttons .btn,
-            .hero-buttons .btn-outline {
-                width: 100%;
-            }
-
-            .hero-cards {
-                grid-template-columns: 1fr;
-            }
-
-            .dest-card {
-                flex-basis: 250px;
-                height: 330px;
-            }
-
-            .ex-images {
-                grid-template-columns: 1fr;
-            }
-
-            .ex-images img:first-child {
-                grid-row: auto;
-                height: 240px;
-            }
-
-            .ex-images img {
-                height: 190px;
-            }
-
-            .pop-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .stats-text {
-                grid-column: span 2;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 35px;
-            }
-
-            .footer-brand {
-                grid-column: span 2;
-            }
-        }
-
-
-        /* =========================================================
-           RESPONSIVE — SMALL MOBILE
-        ========================================================= */
-
-        @media (max-width: 480px) {
-
-            .hero-text h1 {
-                font-size: 2.65rem;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .stats-text {
-                grid-column: span 1;
-            }
-
-            .stat-box {
-                min-height: 150px;
-            }
-
-            .faq-image img {
-                height: 260px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-brand {
-                grid-column: span 1;
-            }
-        }
-
-
-        /* =========================================================
-           ACCESSIBILITY / REDUCED MOTION
-        ========================================================= */
-
-        :focus-visible {
-            outline: 2px solid var(--accent-light);
-            outline-offset: 4px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triplo — Explore Beyond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* Palette is unchanged. Roles:
+   bg-main page / bg-secondary alternate sections + footer / bg-card cards / bg-soft raised + open + secondary buttons
+   accent = fills (primary button, headline word, logo) / accent-light = accent text + hover / accent-dark = pressed
+   text = headings / text-soft = body / text-muted = meta only */
+:root {
+  --bg-main: #060b09; --bg-secondary: #0a110e; --bg-card: #111b16; --bg-soft: #15211b;
+  --accent: #1eb550; --accent-dark: #169240; --accent-light: #55dc7d;
+  --text: #ffffff; --text-soft: #d6ded9; --text-muted: #91a098;
+  --border: rgba(255, 255, 255, 0.08); --border-soft: rgba(255, 255, 255, 0.05);
+  --r-ctl: 10px; --r-card: 16px; --r-in: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Figtree", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { background: var(--bg-main); color: var(--text); font: 400 15px/1.6 var(--font); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+ul { list-style: none; }
+h1, h2, h3, h4 { font-weight: 500; }
+section { position: relative; }
+.container { width: min(100% - 48px, 1180px); margin-inline: auto; }
+.sp { padding: 96px 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* Section headers */
+.section-header { max-width: 560px; margin-bottom: 40px; }
+.tag { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 13px; }
+.section-header h2, .ex-text h2 { margin-bottom: 12px; font-size: clamp(1.75rem, 3.5vw, 2.25rem); line-height: 1.2; }
+.section-header p, .ex-text p { color: var(--text-soft); font-size: 15px; line-height: 1.7; }
+
+/* Buttons */
+.btn, .btn-2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--r-ctl); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease); }
+.btn { background: var(--accent); color: var(--bg-main); }
+.btn:hover { background: var(--accent-light); }
+.btn:active { background: var(--accent-dark); transform: scale(0.98); }
+.btn-2 { background: var(--bg-soft); border-color: var(--border); color: var(--text); }
+.btn-2:hover { border-color: color-mix(in srgb, var(--text) 16%, transparent); }
+.btn-2:active { transform: scale(0.98); }
+.btn-sm { min-height: 36px; padding: 0 16px; font-size: 13px; }
+
+/* Header */
+header { position: fixed; inset: 0 0 auto; z-index: 100; height: 72px; display: flex; align-items: center; border-bottom: 1px solid transparent; transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+header.scrolled { background: var(--bg-main); border-color: var(--border); }
+.nav-container { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 1; }
+.logo i { color: var(--accent-light); font-size: 16px; }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a:not(.btn-2) { color: var(--text-soft); font-size: 14px; transition: color .15s var(--ease); }
+.nav-links a:not(.btn-2):hover { color: var(--text); }
+.hamburger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--bg-card); cursor: pointer; }
+
+/* Hero */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 168px 0 96px;
+  background:
+    linear-gradient(to bottom, rgba(6, 11, 9, 0.6), transparent 160px),
+    linear-gradient(90deg, rgba(6, 11, 9, 0.98) 0%, rgba(6, 11, 9, 0.8) 46%, rgba(6, 11, 9, 0.3) 100%),
+    url("https://picsum.photos/seed/triplo-hero/1920/1080") center / cover no-repeat; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, var(--bg-main)); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 80px; }
+.hero-text { max-width: 640px; }
+.hero-text h1 { margin-bottom: 24px; font: 400 clamp(3rem, 6.5vw, 4.5rem) / 1.05 var(--serif); letter-spacing: -0.03em; }
+.hero-text h1 span { color: var(--accent); }
+.hero-text > p { max-width: 36rem; margin-bottom: 32px; color: var(--text-soft); font-size: 18px; line-height: 1.6; }
+.hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-text > *, .hero-cards { animation: rise .4s var(--ease) both; }
+.hero-text > :nth-child(2) { animation-delay: 60ms; }
+.hero-text > :nth-child(3) { animation-delay: 120ms; }
+.hero-cards { animation-delay: 180ms; display: flex; flex-direction: column; gap: 12px; }
+.h-card { display: flex; align-items: center; gap: 16px; width: min(100%, 320px); margin-left: auto; padding: 8px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--bg-card); transition: background-color .15s var(--ease); }
+.h-card:hover { background: var(--bg-soft); }
+.h-card img { width: 64px; height: 64px; flex-shrink: 0; border-radius: var(--r-in); object-fit: cover; }
+.h-card h4 { font-size: 15px; }
+.h-card p { color: var(--text-muted); font-size: 13px; }
+
+/* Top destinations */
+.dest-slider { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.dest-slider::-webkit-scrollbar { display: none; }
+.dest-card { position: relative; height: 360px; overflow: hidden; border-radius: var(--r-card); background: var(--bg-card); scroll-snap-align: start; }
+.dest-card img { height: 100%; object-fit: cover; }
+.dest-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 11, 9, 0.85), transparent 60%); }
+.dest-info { position: absolute; inset: auto 16px 16px; z-index: 2; }
+.dest-index { margin-bottom: 4px; color: var(--text-soft); font: 400 12px/16px var(--mono); font-variant-numeric: tabular-nums; }
+.dest-info h3 { font-size: 18px; }
+
+/* Featured route */
+.excursion { background: var(--bg-secondary); }
+.excursion-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 80px; }
+.ex-text { max-width: 480px; }
+.ex-text p { margin-bottom: 24px; }
+.route-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-light); font-size: 14px; font-weight: 500; transition: color .15s var(--ease); }
+.route-link:hover { color: var(--text); }
+.ex-images { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ex-images img { height: 192px; border-radius: var(--r-card); object-fit: cover; }
+.ex-images img:first-child { grid-row: span 2; height: 400px; }
+
+/* Popular */
+.pop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pop-card { padding: 8px; border: 1px solid var(--border-soft); border-radius: var(--r-card); background: var(--bg-card); transition: border-color .15s var(--ease); }
+.pop-card:hover { border-color: color-mix(in srgb, var(--text) 16%, transparent); }
+.pop-card-image { position: relative; overflow: hidden; border-radius: var(--r-in); }
+.pop-card-image img { height: 208px; object-fit: cover; }
+.badge { position: absolute; top: 8px; left: 8px; padding: 4px 8px; border-radius: 6px; background: var(--bg-main); color: var(--text-soft); font-size: 12px; line-height: 16px; }
+.pop-card-content { padding: 16px 8px 8px; }
+.pop-card h3 { margin-bottom: 4px; font-size: 18px; }
+.pop-loc { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--text-muted); font-size: 13px; }
+.pop-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border-soft); }
+.price-label { display: block; color: var(--text-muted); font-size: 12px; line-height: 16px; }
+.pop-price { font-size: 24px; font-weight: 500; line-height: 32px; font-variant-numeric: tabular-nums; }
+
+/* Stats */
+.stats-section { padding-bottom: 96px; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px; }
+.stat-box, .stats-text { border: 1px solid var(--border-soft); border-radius: var(--r-card); background: var(--bg-card); }
+.stat-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 208px; padding: 24px; }
+.stat-box p { color: var(--text-muted); font-size: 13px; }
+.stat-box h2 { font-size: 40px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats-text { display: flex; flex-direction: column; gap: 16px; padding: 8px; }
+.st-copy { padding: 16px 16px 0; }
+.stats-text h3 { margin-bottom: 8px; font-size: 20px; }
+.stats-text p { color: var(--text-soft); font-size: 14px; }
+.stats-text img { flex: 1; min-height: 96px; border-radius: var(--r-in); object-fit: cover; }
+
+/* FAQ */
+.faq-container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.faq-item { margin-bottom: 8px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--bg-card); transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+.faq-item.active { background: var(--bg-soft); border-color: var(--border); }
+.faq-question { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 20px; border: 0; border-radius: 12px; background: none; text-align: left; font-size: 15px; font-weight: 500; cursor: pointer; }
+.faq-question i { color: var(--text-muted); font-size: 12px; transition: transform .15s var(--ease), color .15s var(--ease); }
+.faq-answer { display: none; padding: 0 20px 16px; color: var(--text-soft); font-size: 14px; line-height: 1.7; }
+.faq-item.active .faq-answer { display: block; animation: rise .2s var(--ease); }
+.faq-item.active .faq-question i { color: var(--accent-light); transform: rotate(180deg); }
+.faq-image { overflow: hidden; border-radius: var(--r-card); }
+.faq-image img { height: 384px; object-fit: cover; }
+
+/* Footer */
+footer { padding: 64px 0 24px; border-top: 1px solid var(--border-soft); background: var(--bg-secondary); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+.footer-brand .logo { margin-bottom: 16px; }
+.footer-brand p { max-width: 320px; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+.footer-col h4 { margin-bottom: 16px; font-size: 14px; }
+.footer-col li { margin-bottom: 8px; }
+.footer-col a { color: var(--text-muted); font-size: 14px; transition: color .15s var(--ease); }
+.footer-col a:hover { color: var(--text); }
+.footer-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.footer-gallery img { height: 64px; border-radius: var(--r-in); object-fit: cover; }
+.footer-bottom { padding-top: 24px; border-top: 1px solid var(--border-soft); color: var(--text-muted); font-size: 12px; text-align: center; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hero-content { grid-template-columns: 1fr; gap: 48px; }
+  .hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .h-card { width: 100%; margin-left: 0; }
+  .excursion-grid { grid-template-columns: 1fr; gap: 48px; }
+  .pop-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stats-text { grid-column: span 2; }
+  .faq-container { grid-template-columns: 1fr; gap: 40px; }
+  .faq-image img { height: 320px; }
+}
+@media (max-width: 768px) {
+  .container { width: min(100% - 32px, 1180px); }
+  .sp { padding: 72px 0; }
+  .nav-links { position: fixed; top: 72px; left: 0; width: 100%; height: calc(100vh - 72px); padding: 40px 24px; flex-direction: column; align-items: flex-start; gap: 24px; background: var(--bg-main); visibility: hidden; transform: translateX(100%); transition: transform .3s var(--ease), visibility .3s; }
+  .nav-links.active { visibility: visible; transform: translateX(0); }
+  .nav-links a:not(.btn-2) { font-size: 18px; }
+  .nav-links .btn-2 { width: 100%; }
+  .hamburger { display: flex; }
+  .hero { min-height: auto; padding: 128px 0 72px; }
+  .hero-text h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .hero-cards { grid-template-columns: 1fr; }
+  .dest-slider { grid-auto-columns: 240px; }
+  .dest-card { height: 328px; }
+  .ex-images { grid-template-columns: 1fr; }
+  .ex-images img, .ex-images img:first-child { grid-row: auto; height: 200px; }
+  .pop-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-brand { grid-column: span 2; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stats-text { grid-column: auto; }
+  .stat-box { min-height: 144px; }
+  .faq-image img { height: 256px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+}
+
+/* Focus and reduced motion */
+:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
 </head>
-
 <body>
 
-    <!-- =========================================================
-         NAVBAR
-    ========================================================= -->
+<header id="header">
+  <div class="container nav-container">
+    <a href="#" class="logo"><i class="fa-solid fa-leaf"></i>Triplo</a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#popular">Popular</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#" class="btn-2 btn-sm">Sign in</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
 
-    <header id="header">
-        <div class="container nav-container">
+<main>
 
-            <a href="#" class="logo">
-                <i class="fa-solid fa-leaf"></i>
-                Triplo
-            </a>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Designed journeys to the world’s <span>best places</span></h1>
+      <p>Choose a packaged trip to the Maldives, Bali or the Swiss Alps, or ask our travel specialists for a custom itinerary</p>
+      <div class="hero-buttons">
+        <a href="#popular" class="btn">Explore trips<i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#destinations" class="btn-2">Top destinations</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <a href="#popular" class="h-card">
+        <img src="https://picsum.photos/seed/triplo-maldives/128/128" width="64" height="64" alt="Maldives Island" loading="lazy">
+        <div><h4>Maldives Island</h4><p>From $1,200</p></div>
+      </a>
+      <a href="#popular" class="h-card">
+        <img src="https://picsum.photos/seed/triplo-bali/128/128" width="64" height="64" alt="Bali Indonesia" loading="lazy">
+        <div><h4>Bali, Indonesia</h4><p>From $900</p></div>
+      </a>
+      <a href="#popular" class="h-card">
+        <img src="https://picsum.photos/seed/triplo-alps/128/128" width="64" height="64" alt="Swiss Alps" loading="lazy">
+        <div><h4>Swiss Alps</h4><p>From $1,500</p></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-            <nav>
-                <ul class="nav-links" id="navLinks">
+<section class="top-destinations sp" id="destinations">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Explore</span>
+      <h2>Top destinations</h2>
+      <p>Four places our travelers book most</p>
+    </div>
+    <div class="dest-slider">
+      <article class="dest-card">
+        <img src="https://picsum.photos/seed/triplo-santorini/400/500" alt="Santorini Greece" loading="lazy">
+        <div class="dest-info"><div class="dest-index">01</div><h3>Santorini, Greece</h3></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://picsum.photos/seed/triplo-phuket/400/500" alt="Phuket Thailand" loading="lazy">
+        <div class="dest-info"><div class="dest-index">02</div><h3>Phuket, Thailand</h3></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://picsum.photos/seed/triplo-maui/400/500" alt="Maui Hawaii" loading="lazy">
+        <div class="dest-info"><div class="dest-index">03</div><h3>Maui, Hawaii</h3></div>
+      </article>
+      <article class="dest-card">
+        <img src="https://picsum.photos/seed/triplo-kyoto/400/500" alt="Kyoto Japan" loading="lazy">
+        <div class="dest-info"><div class="dest-index">04</div><h3>Kyoto, Japan</h3></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-                    <li>
-                        <a href="#home">Home</a>
-                    </li>
+<section class="excursion sp">
+  <div class="container excursion-grid">
+    <div class="ex-text">
+      <span class="tag">Featured route</span>
+      <h2>Tropical Canopy Isle, Miami</h2>
+      <p>A tropical route through hidden trails, dense canopy and clear water, ending on quiet beaches</p>
+      <a href="#" class="route-link">See route details<i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="ex-images">
+      <img src="https://picsum.photos/seed/triplo-route1/300/600" alt="Tropical excursion" loading="lazy">
+      <img src="https://picsum.photos/seed/triplo-route2/300/300" alt="Tropical destination" loading="lazy">
+      <img src="https://picsum.photos/seed/triplo-route3/300/300" alt="Beach destination" loading="lazy">
+    </div>
+  </div>
+</section>
 
-                    <li>
-                        <a href="#destinations">Tours</a>
-                    </li>
-
-                    <li>
-                        <a href="#popular">Destinations</a>
-                    </li>
-
-                    <li>
-                        <a href="#faq">FAQ</a>
-                    </li>
-
-                    <li>
-                        <a href="#footer">Pages</a>
-                    </li>
-
-                    <li>
-                        <a href="#" class="btn nav-btn">Sign In</a>
-                    </li>
-
-                </ul>
-            </nav>
-
-            <button
-                class="hamburger"
-                id="hamburger"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-            >
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
+<section class="popular sp" id="popular">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Discover</span>
+      <h2>Popular destinations</h2>
+      <p>Choose a place, pack your bags and start planning</p>
+    </div>
+    <div class="pop-grid">
+      <article class="pop-card">
+        <div class="pop-card-image">
+          <img src="https://picsum.photos/seed/triplo-emerald/400/300" alt="Emerald Bay Resort" loading="lazy">
+          <span class="badge">Popular</span>
         </div>
-    </header>
-
-
-    <main>
-
-        <!-- =====================================================
-             HERO
-        ====================================================== -->
-
-        <section class="hero" id="home">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <div class="hero-number">
-                        01
-                    </div>
-
-                    <h1>
-                        Never Stop
-                        <br>
-                        Exploring The
-                        <br>
-                        <span>World.</span>
-                    </h1>
-
-                    <p>
-                        Discover extraordinary places, unforgettable experiences,
-                        and carefully designed journeys created for travelers who
-                        want more than an ordinary vacation.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#popular" class="btn">
-                            Explore More
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-
-                        <a href="#destinations" class="btn-outline">
-                            <i class="fa-solid fa-play"></i>
-                            Watch Tutorial
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="hero-cards">
-
-                    <div class="h-card">
-
-                        <img
-                            src="https://picsum.photos/100/100?random=1"
-                            alt="Maldives Island"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h4>Maldives Island</h4>
-                            <p>Starting at $1,200</p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="h-card">
-
-                        <img
-                            src="https://picsum.photos/100/100?random=2"
-                            alt="Bali Indonesia"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h4>Bali, Indonesia</h4>
-                            <p>Starting at $900</p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="h-card">
-
-                        <img
-                            src="https://picsum.photos/100/100?random=3"
-                            alt="Swiss Alps"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h4>Swiss Alps</h4>
-                            <p>Starting at $1,500</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             TOP DESTINATIONS
-        ====================================================== -->
-
-        <section class="top-destinations section-padding" id="destinations">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-tag">
-                        <i class="fa-solid fa-compass"></i>
-                        Explore
-                    </span>
-
-                    <h2>Top Destinations</h2>
-
-                    <p>
-                        Discover some of the world's most captivating places,
-                        selected for your next unforgettable journey.
-                    </p>
-
-                </div>
-
-
-                <div class="dest-slider">
-
-                    <article class="dest-card">
-
-                        <img
-                            src="https://picsum.photos/400/500?random=4"
-                            alt="Santorini Greece"
-                            loading="lazy"
-                        >
-
-                        <div class="dest-info">
-                            <div class="dest-index">01</div>
-                            <h3>Santorini, Greece</h3>
-                        </div>
-
-                    </article>
-
-
-                    <article class="dest-card">
-
-                        <img
-                            src="https://picsum.photos/400/500?random=5"
-                            alt="Phuket Thailand"
-                            loading="lazy"
-                        >
-
-                        <div class="dest-info">
-                            <div class="dest-index">02</div>
-                            <h3>Phuket, Thailand</h3>
-                        </div>
-
-                    </article>
-
-
-                    <article class="dest-card">
-
-                        <img
-                            src="https://picsum.photos/400/500?random=6"
-                            alt="Maui Hawaii"
-                            loading="lazy"
-                        >
-
-                        <div class="dest-info">
-                            <div class="dest-index">03</div>
-                            <h3>Maui, Hawaii</h3>
-                        </div>
-
-                    </article>
-
-
-                    <article class="dest-card">
-
-                        <img
-                            src="https://picsum.photos/400/500?random=7"
-                            alt="Kyoto Japan"
-                            loading="lazy"
-                        >
-
-                        <div class="dest-info">
-                            <div class="dest-index">04</div>
-                            <h3>Kyoto, Japan</h3>
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             EXCURSION
-        ====================================================== -->
-
-        <section class="excursion section-padding">
-
-            <div class="container excursion-grid">
-
-                <div class="ex-text">
-
-                    <span class="section-tag">
-                        <i class="fa-solid fa-route"></i>
-                        Featured Route
-                    </span>
-
-                    <h2>
-                        Tropical Canopy
-                        Isle Miami
-                    </h2>
-
-                    <p>
-                        Experience a carefully designed tropical adventure.
-                        Explore crystal-clear waters, discover hidden trails,
-                        wander through dense canopies, and relax on pristine
-                        beaches away from the ordinary.
-                    </p>
-
-                    <a href="#" class="route-link">
-                        See Route Details
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-
-                </div>
-
-
-                <div class="ex-images">
-
-                    <img
-                        src="https://picsum.photos/300/600?random=8"
-                        alt="Tropical excursion"
-                        loading="lazy"
-                    >
-
-                    <img
-                        src="https://picsum.photos/300/300?random=9"
-                        alt="Tropical destination"
-                        loading="lazy"
-                    >
-
-                    <img
-                        src="https://picsum.photos/300/300?random=10"
-                        alt="Beach destination"
-                        loading="lazy"
-                    >
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             POPULAR DESTINATIONS
-        ====================================================== -->
-
-        <section class="popular section-padding" id="popular">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-tag">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Discover
-                    </span>
-
-                    <h2>Popular Destinations</h2>
-
-                    <p>
-                        Choose a place, pack your bags, and start planning
-                        your next escape.
-                    </p>
-
-                </div>
-
-
-                <div class="pop-grid">
-
-                    <article class="pop-card">
-
-                        <div class="pop-card-image">
-
-                            <img
-                                src="https://picsum.photos/400/300?random=11"
-                                alt="Emerald Bay Resort"
-                                loading="lazy"
-                            >
-
-                            <span class="badge">
-                                Popular
-                            </span>
-
-                        </div>
-
-                        <div class="pop-card-content">
-
-                            <h3>Emerald Bay Resort</h3>
-
-                            <div class="pop-loc">
-                                <i class="fa-solid fa-location-dot"></i>
-                                Bahamas
-                            </div>
-
-                            <div class="pop-footer">
-
-                                <div>
-                                    <span class="price-label">From</span>
-                                    <span class="pop-price">$1,499</span>
-                                </div>
-
-                                <button class="btn small-btn">
-                                    Book Now
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="pop-card">
-
-                        <div class="pop-card-image">
-
-                            <img
-                                src="https://picsum.photos/400/300?random=12"
-                                alt="Azure Coast Villas"
-                                loading="lazy"
-                            >
-
-                            <span class="badge">
-                                Luxury
-                            </span>
-
-                        </div>
-
-                        <div class="pop-card-content">
-
-                            <h3>Azure Coast Villas</h3>
-
-                            <div class="pop-loc">
-                                <i class="fa-solid fa-location-dot"></i>
-                                French Riviera
-                            </div>
-
-                            <div class="pop-footer">
-
-                                <div>
-                                    <span class="price-label">From</span>
-                                    <span class="pop-price">$2,100</span>
-                                </div>
-
-                                <button class="btn small-btn">
-                                    Book Now
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="pop-card">
-
-                        <div class="pop-card-image">
-
-                            <img
-                                src="https://picsum.photos/400/300?random=13"
-                                alt="Highland Retreat"
-                                loading="lazy"
-                            >
-
-                            <span class="badge">
-                                Nature
-                            </span>
-
-                        </div>
-
-                        <div class="pop-card-content">
-
-                            <h3>Highland Retreat</h3>
-
-                            <div class="pop-loc">
-                                <i class="fa-solid fa-location-dot"></i>
-                                Scotland
-                            </div>
-
-                            <div class="pop-footer">
-
-                                <div>
-                                    <span class="price-label">From</span>
-                                    <span class="pop-price">$890</span>
-                                </div>
-
-                                <button class="btn small-btn">
-                                    Book Now
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             STATS
-        ====================================================== -->
-
-        <section class="stats-section">
-
-            <div class="container">
-
-                <div class="stats-grid">
-
-                    <div class="stat-box">
-
-                        <h2>30K+</h2>
-
-                        <p>
-                            Happy Travelers
-                        </p>
-
-                    </div>
-
-
-                    <div class="stat-box">
-
-                        <h2>10+</h2>
-
-                        <p>
-                            Years Experience
-                        </p>
-
-                    </div>
-
-
-                    <div class="stats-text">
-
-                        <h3>
-                            Discover The World
-                        </h3>
-
-                        <p>
-                            Join thousands of travelers who trust Triplo
-                            to create unforgettable journeys.
-                        </p>
-
-                        <img
-                            src="https://picsum.photos/600/200?random=17"
-                            alt="Beautiful resort"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================================
-             FAQ
-        ====================================================== -->
-
-        <section class="faq section-padding" id="faq">
-
-            <div class="container">
-
-                <div class="section-header">
-
-                    <span class="section-tag">
-                        <i class="fa-regular fa-circle-question"></i>
-                        Need Help?
-                    </span>
-
-                    <h2>Frequently Asked Questions</h2>
-
-                    <p>
-                        Everything you need to know before planning your trip.
-                    </p>
-
-                </div>
-
-
-                <div class="faq-container">
-
-                    <div class="faq-list">
-
-                        <div class="faq-item active">
-
-                            <button class="faq-question">
-
-                                <span>
-                                    How do I book a tour?
-                                </span>
-
-                                <i class="fa-solid fa-chevron-down"></i>
-
-                            </button>
-
-                            <div class="faq-answer">
-                                Booking is simple. Select your destination,
-                                choose your preferred dates, and click
-                                "Book Now" to begin.
-                            </div>
-
-                        </div>
-
-
-                        <div class="faq-item">
-
-                            <button class="faq-question">
-
-                                <span>
-                                    What is the cancellation policy?
-                                </span>
-
-                                <i class="fa-solid fa-chevron-down"></i>
-
-                            </button>
-
-                            <div class="faq-answer">
-                                You can cancel up to 48 hours before your trip
-                                for a full refund. Additional terms and
-                                conditions may apply.
-                            </div>
-
-                        </div>
-
-
-                        <div class="faq-item">
-
-                            <button class="faq-question">
-
-                                <span>
-                                    Do you offer custom travel packages?
-                                </span>
-
-                                <i class="fa-solid fa-chevron-down"></i>
-
-                            </button>
-
-                            <div class="faq-answer">
-                                Yes. Our travel specialists can help create
-                                a personalized itinerary based on your
-                                destination, schedule, and preferences.
-                            </div>
-
-                        </div>
-
-
-                        <div class="faq-item">
-
-                            <button class="faq-question">
-
-                                <span>
-                                    Are flights included?
-                                </span>
-
-                                <i class="fa-solid fa-chevron-down"></i>
-
-                            </button>
-
-                            <div class="faq-answer">
-                                Flight inclusion depends on the package you
-                                select. Each package clearly indicates what
-                                is included before checkout.
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="faq-image">
-
-                        <img
-                            src="https://picsum.photos/600/400?random=18"
-                            alt="Mountain travel destination"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =========================================================
-         FOOTER
-    ========================================================= -->
-
-    <footer id="footer">
-
-        <div class="container">
-
-            <div class="footer-grid">
-
-                <div class="footer-brand">
-
-                    <h3>
-                        <i class="fa-solid fa-leaf"></i>
-                        Triplo
-                    </h3>
-
-                    <p>
-                        Your travel partner for discovering beautiful
-                        destinations and unforgettable experiences around
-                        the globe.
-                    </p>
-
-                </div>
-
-
-                <div class="footer-col">
-
-                    <h4>Quick Links</h4>
-
-                    <ul>
-
-                        <li>
-                            <a href="#home">
-                                Home
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#destinations">
-                                Destinations
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#popular">
-                                Tours
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#faq">
-                                Contact Support
-                            </a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <div class="footer-col">
-
-                    <h4>Gallery</h4>
-
-                    <div class="footer-gallery">
-
-                        <img
-                            src="https://picsum.photos/100/100?random=19"
-                            alt="Travel gallery"
-                            loading="lazy"
-                        >
-
-                        <img
-                            src="https://picsum.photos/100/100?random=20"
-                            alt="Travel gallery"
-                            loading="lazy"
-                        >
-
-                        <img
-                            src="https://picsum.photos/100/100?random=21"
-                            alt="Travel gallery"
-                            loading="lazy"
-                        >
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-bottom">
-
-                &copy; 2026 Triplo Travel Agency.
-                All rights reserved.
-
-            </div>
-
+        <div class="pop-card-content">
+          <h3>Emerald Bay Resort</h3>
+          <div class="pop-loc"><i class="fa-solid fa-location-dot"></i>Bahamas</div>
+          <div class="pop-footer">
+            <div><span class="price-label">From</span><span class="pop-price">$1,499</span></div>
+            <button class="btn-2 btn-sm">Book now</button>
+          </div>
         </div>
+      </article>
+      <article class="pop-card">
+        <div class="pop-card-image">
+          <img src="https://picsum.photos/seed/triplo-azure/400/300" alt="Azure Coast Villas" loading="lazy">
+          <span class="badge">Luxury</span>
+        </div>
+        <div class="pop-card-content">
+          <h3>Azure Coast Villas</h3>
+          <div class="pop-loc"><i class="fa-solid fa-location-dot"></i>French Riviera</div>
+          <div class="pop-footer">
+            <div><span class="price-label">From</span><span class="pop-price">$2,100</span></div>
+            <button class="btn-2 btn-sm">Book now</button>
+          </div>
+        </div>
+      </article>
+      <article class="pop-card">
+        <div class="pop-card-image">
+          <img src="https://picsum.photos/seed/triplo-highland/400/300" alt="Highland Retreat" loading="lazy">
+          <span class="badge">Nature</span>
+        </div>
+        <div class="pop-card-content">
+          <h3>Highland Retreat</h3>
+          <div class="pop-loc"><i class="fa-solid fa-location-dot"></i>Scotland</div>
+          <div class="pop-footer">
+            <div><span class="price-label">From</span><span class="pop-price">$890</span></div>
+            <button class="btn-2 btn-sm">Book now</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    </footer>
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box"><p>Happy travelers</p><h2>30K+</h2></div>
+      <div class="stat-box"><p>Years of experience</p><h2>10+</h2></div>
+      <div class="stats-text">
+        <div class="st-copy">
+          <h3>Discover the world</h3>
+          <p>Join thousands of travelers who trust Triplo to plan their trips</p>
+        </div>
+        <img src="https://picsum.photos/seed/triplo-resort/600/200" alt="Beautiful resort" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
+<section class="faq sp" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Need help</span>
+      <h2>Frequently asked questions</h2>
+      <p>Everything you need to know before planning your trip</p>
+    </div>
+    <div class="faq-container">
+      <div class="faq-list">
+        <div class="faq-item active">
+          <button class="faq-question" aria-expanded="true"><span>How do I book a tour?</span><i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-answer">Select your destination, choose your preferred dates and click “Book now” to begin.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>What is the cancellation policy?</span><i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-answer">You can cancel up to 48 hours before your trip for a full refund. Additional terms and conditions may apply.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Do you offer custom travel packages?</span><i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-answer">Yes. Our travel specialists can build a personalized itinerary around your destination, schedule and preferences.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Are flights included?</span><i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-answer">It depends on the package you select. Each package lists what is included before checkout.</div>
+        </div>
+      </div>
+      <div class="faq-image">
+        <img src="https://picsum.photos/seed/triplo-faq/600/400" alt="Mountain travel destination" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- =========================================================
-         JAVASCRIPT
-    ========================================================= -->
+</main>
 
-    <script>
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><i class="fa-solid fa-leaf"></i>Triplo</a>
+        <p>Your travel partner for discovering beautiful destinations around the globe</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#popular">Popular</a></li>
+          <li><a href="#faq">Help and FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gallery</h4>
+        <div class="footer-gallery">
+          <img src="https://picsum.photos/seed/triplo-g1/100/100" alt="Travel gallery" loading="lazy">
+          <img src="https://picsum.photos/seed/triplo-g2/100/100" alt="Travel gallery" loading="lazy">
+          <img src="https://picsum.photos/seed/triplo-g3/100/100" alt="Travel gallery" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Triplo Travel Agency. All rights reserved.</div>
+  </div>
+</footer>
 
-        document.addEventListener("DOMContentLoaded", () => {
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.getElementById("header");
+  const burger = document.getElementById("hamburger");
+  const links = document.getElementById("navLinks");
+  const icon = burger.querySelector("i");
 
-            /* -----------------------------------------------------
-               ELEMENTS
-            ----------------------------------------------------- */
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-            const header = document.getElementById("header");
-            const hamburger = document.getElementById("hamburger");
-            const navLinks = document.getElementById("navLinks");
+  const setMenu = open => {
+    links.classList.toggle("active", open);
+    burger.setAttribute("aria-expanded", open);
+    icon.classList.toggle("fa-bars", !open);
+    icon.classList.toggle("fa-xmark", open);
+  };
+  burger.addEventListener("click", () => setMenu(!links.classList.contains("active")));
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-
-            /* -----------------------------------------------------
-               HEADER SCROLL EFFECT
-            ----------------------------------------------------- */
-
-            const handleScroll = () => {
-
-                if (window.scrollY > 30) {
-                    header.classList.add("scrolled");
-                } else {
-                    header.classList.remove("scrolled");
-                }
-
-            };
-
-            handleScroll();
-
-            window.addEventListener("scroll", handleScroll);
-
-
-            /* -----------------------------------------------------
-               MOBILE NAVIGATION
-            ----------------------------------------------------- */
-
-            hamburger.addEventListener("click", () => {
-
-                const isOpen = navLinks.classList.toggle("active");
-
-                hamburger.setAttribute(
-                    "aria-expanded",
-                    isOpen
-                );
-
-                const icon = hamburger.querySelector("i");
-
-                icon.classList.toggle(
-                    "fa-bars",
-                    !isOpen
-                );
-
-                icon.classList.toggle(
-                    "fa-xmark",
-                    isOpen
-                );
-
-            });
-
-
-            /* Close menu after clicking a link */
-
-            navLinks.querySelectorAll("a").forEach(link => {
-
-                link.addEventListener("click", () => {
-
-                    navLinks.classList.remove("active");
-
-                    hamburger.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-
-                    const icon = hamburger.querySelector("i");
-
-                    icon.classList.add("fa-bars");
-
-                    icon.classList.remove("fa-xmark");
-
-                });
-
-            });
-
-
-            /* -----------------------------------------------------
-               FAQ ACCORDION
-            ----------------------------------------------------- */
-
-            const faqItems =
-                document.querySelectorAll(".faq-item");
-
-            faqItems.forEach(item => {
-
-                const question =
-                    item.querySelector(".faq-question");
-
-                question.addEventListener("click", () => {
-
-                    const isActive =
-                        item.classList.contains("active");
-
-                    faqItems.forEach(otherItem => {
-                        otherItem.classList.remove("active");
-                    });
-
-                    if (!isActive) {
-                        item.classList.add("active");
-                    }
-
-                });
-
-            });
-
-
-            /* -----------------------------------------------------
-               ESC KEY CLOSES MOBILE MENU
-            ----------------------------------------------------- */
-
-            document.addEventListener("keydown", event => {
-
-                if (event.key === "Escape") {
-
-                    navLinks.classList.remove("active");
-
-                    hamburger.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-
-                    const icon =
-                        hamburger.querySelector("i");
-
-                    icon.classList.add("fa-bars");
-                    icon.classList.remove("fa-xmark");
-
-                }
-
-            });
-
-        });
-
-    </script>
-
+  const items = document.querySelectorAll(".faq-item");
+  items.forEach(item => {
+    const q = item.querySelector(".faq-question");
+    q.addEventListener("click", () => {
+      const open = !item.classList.contains("active");
+      items.forEach(o => {
+        o.classList.remove("active");
+        o.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      });
+      if (open) { item.classList.add("active"); q.setAttribute("aria-expanded", "true"); }
+    });
+  });
+});
+</script>
 </body>
 </html>

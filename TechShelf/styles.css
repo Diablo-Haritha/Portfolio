@@ -299,9 +299,9 @@ nav.cats a.on {
 
 .hero .wrap {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 40px;
+  grid-template-columns: 1fr;
   align-items: center;
+  min-height: 460px;
   padding-top: 72px;
   padding-bottom: 72px;
 }
@@ -328,65 +328,41 @@ nav.cats a.on {
   flex-wrap: wrap;
 }
 
-.spec {
-  background: linear-gradient(160deg, #0f1d4a, #0a1230 60%, #05070d);
-  border: 1px solid #22336b;
-  border-radius: 20px;
-  padding: 28px;
+/* Hero image: pinned right, faded into the hero background */
+.hero {
   position: relative;
+  isolation: isolate;
 }
 
-.spec .tag {
+.hero-media {
   position: absolute;
-  top: -14px;
-  right: 20px;
-  background: var(--blue);
-  color: #fff;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
+  inset: 0 0 0 auto;
+  width: 62%;
+  z-index: -1;
+  pointer-events: none;
+  /* fade left edge fully, soften top and bottom edges */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 28%, #000 60%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .55) 28%, #000 60%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.spec h3 {
-  font-size: 20px;
-  margin-bottom: 4px;
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
 }
 
-.spec .sub {
-  color: var(--dark-muted);
-  font-size: 14px;
-  margin-bottom: 18px;
+.hero-copy {
+  max-width: 600px;
 }
 
-.spec dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px 20px;
-  font-size: 15px;
-}
-
-.spec dt {
-  color: var(--dark-muted);
-}
-
-.spec dd {
-  font-weight: 500;
-  text-align: right;
-}
-
-.spec .p {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #22336b;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.spec .p b {
-  font: 800 26px Sora, sans-serif;
-}
 
 /* ============================================
    6. TRUST BAR

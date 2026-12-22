@@ -192,32 +192,19 @@ function homePage() {
   const counts = getCounts();
   const deals = PRODUCTS.filter((p) => p.rating || p.price < 60000).slice(0, 8);
   const top = [...PRODUCTS].sort((a, b) => b.rating - a.rating).slice(0, 8);
-  const featured = PRODUCTS[0];
 
   return `
     <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="hero/Hero.png" alt="" width="1032" height="572" fetchpriority="high">
+      </div>
       <div class="wrap">
-        <div>
+        <div class="hero-copy">
           <h1>Gear up for less. <span>Up to 40% off.</span></h1>
           <p>Laptops, GPUs, monitors and more from trusted brands, delivered fast across Sri Lanka. Save more with coupons all month.</p>
           <div class="row">
             <a class="btn" href="#shop">Shop deals</a>
-            <a class="btn out" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#product-1">See the MSI Raider</a>
-          </div>
-        </div>
-        <div class="spec">
-          <span class="tag">Featured</span>
-          <h3>MSI Raider GE78 HX</h3>
-          <div class="sub">Core i9 · RTX 4090 · 240Hz</div>
-          <dl>
-            <dt>Processor</dt><dd>Intel i9-14900HX</dd>
-            <dt>Graphics</dt><dd>RTX 4090, 16GB</dd>
-            <dt>Memory</dt><dd>64GB DDR5</dd>
-            <dt>Storage</dt><dd>2TB NVMe</dd>
-          </dl>
-          <div class="p">
-            <span style="color:var(--dark-muted)">Now</span>
-            <b>${fmt(featured.price)}</b>
+            <a class="btn out" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#product-1"> Best Deal </a>
           </div>
         </div>
       </div>
