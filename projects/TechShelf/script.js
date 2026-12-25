@@ -144,7 +144,7 @@ function cartCount() {
 }
 
 function updateBadge() {
-  document.querySelectorAll(".cc").forEach((b) => (b.textContent = cartCount()));
+  $("#ccount").textContent = cartCount();
 }
 
 function addToCart(id, n = 1) {
@@ -271,7 +271,6 @@ function shopPage(cat) {
           <h1>${state.cat === "all" ? "All products" : CATEGORIES.find((x) => x[0] === state.cat)[1]}</h1>
           <p id="rc"></p>
         </div>
-        <button class="btn out fbtn" onclick="toggleFilters(true)" aria-controls="filters">Filters</button>
         <label>Sort
           <select id="sort" onchange="state.sort=this.value;updateList()">
             <option value="feat">Featured</option>
@@ -283,8 +282,7 @@ function shopPage(cat) {
       </div>
 
       <div class="shop">
-        <div class="scrim" onclick="toggleFilters(false)"></div>
-        <aside class="filters" id="filters" aria-label="Filters">
+        <aside class="filters" aria-label="Filters">
           <div>
             <h4>Max price</h4>
             <input type="range" min="10000" max="1400000" step="10000" value="${state.max}"
@@ -303,21 +301,12 @@ function shopPage(cat) {
           </div>
           <div>
             <h4>Rating</h4>
-            <label><input type="checkbox" ${state.rated ? "checked" : ""} onchange="state.rated=this.checked;updateList()">Rated products only</label>
+            <label><input type="checkbox" onchange="state.rated=this.checked;updateList()">Rated products only</label>
           </div>
-          <button class="btn fdone" onclick="toggleFilters(false)">Show results</button>
         </aside>
         <div><div class="grid" id="list"></div></div>
       </div>
     </div>`;
-}
-
-function toggleFilters(open) {
-  const f = $("#filters");
-  if (!f) return;
-  f.classList.toggle("open", open);
-  document.body.classList.toggle("locked", open);
-  (open ? $(".fdone") : $(".fbtn")).focus({ preventScroll: true });
 }
 
 function updateList() {
@@ -335,7 +324,6 @@ function updateList() {
   if (state.sort === "rate") results.sort((a, b) => b.rating - a.rating);
 
   $("#rc").textContent = results.length + " product" + (results.length === 1 ? "" : "s");
-  $(".fdone").textContent = "Show " + results.length + (results.length === 1 ? " product" : " products");
   $("#list").innerHTML = results.length
     ? results.map(productCard).join("")
     : `<div class="empty">
@@ -375,7 +363,7 @@ function productPage(id) {
 
       <div class="pd">
         <div>
-          <div class="thumb">${pic(p)}</div>
+          <div class="thumb">${mono(p.brand)}</div>
           <div class="thumbs"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="buy">
@@ -500,7 +488,7 @@ function cartPage() {
       <div>
         ${rows.map((r) => `
           <div class="ci">
-            <a href="#product-${r.p.id}" class="thumb" aria-label="${r.p.name}">${pic(r.p)}</a>
+            <a href="#product-${r.p.id}" class="thumb">${mono(r.p.brand)}</a>
             <div>
               <span class="brand">${r.p.brand}</span>
               <b>${r.p.name}</b>
@@ -523,7 +511,7 @@ function cartPage() {
         <div class="row"><span>Delivery</span><b>Free</b></div>
         <div class="tot"><span>Total</span><span>${fmt(subtotal - discount)}</span></div>
         <div class="coupon fld">
-          <input id="cc" autocapitalize="characters" autocomplete="off" placeholder="Coupon code" aria-label="Coupon code">
+          <input id="cc" placeholder="Coupon code" aria-label="Coupon code">
           <button class="btn out" onclick="applyCoupon()">Apply</button>
         </div>
         <button class="btn" onclick="checkout()">Proceed to checkout</button>
@@ -594,7 +582,7 @@ function loginPage() {
         ${isSignUp ? '<div class="fld"><label for="nm">Full name</label><input id="nm" autocomplete="name"></div>' : ""}
         <div class="fld">
           <label for="em">Email</label>
-          <input id="em" type="email" inputmode="email" autocapitalize="none" placeholder="you@example.com" autocomplete="email">
+          <input id="em" type="email" placeholder="you@example.com" autocomplete="email">
         </div>
         <div class="fld">
           <label for="pw">Password</label>
@@ -654,13 +642,6 @@ function markNav(cat) {
 function route() {
   const hash = location.hash.slice(1) || "home";
   const app = $("#app");
-  const page = hash.split("-")[0];
-  document.body.classList.remove("locked");
-  document.body.classList.toggle("has-buybar", page === "product");
-  document.querySelectorAll(".tabbar a").forEach((a) => {
-    const on = a.dataset.t === (page === "product" ? "shop" : page);
-    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  });
 
   if (hash.startsWith("product-")) {
     app.innerHTML = productPage(+hash.split("-")[1]);
@@ -694,7 +675,6 @@ function route() {
    ============================================ */
 function handleSearch(e) {
   e.preventDefault();
-  $("#q").blur(); // close the phone keyboard so results are visible
   state.q = $("#q").value.trim().toLowerCase();
   state.cat = "all";
   if (location.hash === "#shop") route();
@@ -709,6 +689,4 @@ $("#yr").textContent = new Date().getFullYear();
 updateBadge();
 renderNavCategories();
 addEventListener("hashchange", route);
-addEventListener("keydown", (e) => e.key === "Escape" && document.body.classList.contains("locked") && toggleFilters(false));
-matchMedia("(max-width: 640px)").addEventListener("change", (e) => !e.matches && toggleFilters(false));
 route();

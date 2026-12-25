@@ -13,14 +13,14 @@
 <header>
   <div class="top">
     <a class="logo" href="#home" aria-label="TechShelf home">Tech<i>Shelf</i></a>
-    <form class="search" role="search" onsubmit="return handleSearch(event)">
-      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search laptops, GPUs, headsets…" aria-label="Search products">
+    <form class="search" role="search" onsubmit="return doSearch(event)">
+      <input id="q" type="search" placeholder="Search laptops, GPUs, headsets…" aria-label="Search products">
       <button type="submit">Search</button>
     </form>
     <div class="icons">
       <a class="ib" href="#shop" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg><span class="badge" id="wcount" hidden>0</span></a>
-      <a class="ib hm" href="#login" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
-      <a class="ib hm" href="#cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.500 12h11L21 8H6"/><circle cx="9" cy="20" r="1.200"/><circle cx="17" cy="20" r="1.200"/></svg><span class="badge cc">0</span></a>
+      <a class="ib" href="#login" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+      <a class="ib" href="#cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.500 12h11L21 8H6"/><circle cx="9" cy="20" r="1.200"/><circle cx="17" cy="20" r="1.200"/></svg><span class="badge" id="ccount">0</span></a>
     </div>
   </div>
   <nav class="cats" id="catnav" aria-label="Categories"></nav>
@@ -45,7 +45,6 @@
     <div class="copy"><span>© <span id="yr"></span> TechShelf. All rights reserved.</span><span>Secure payments</span></div>
   </div>
 </footer>
-<nav class="tabbar" aria-label="Main"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a><a href="#shop" data-t="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Shop</a><a href="#cart" data-t="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 12h11L21 8H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>Cart<span class="badge cc">0</span></a><a href="#login" data-t="login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account</a></nav>
 <div class="toast" id="toast" role="status"></div>
 
 
