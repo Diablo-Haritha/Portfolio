@@ -144,7 +144,8 @@ function cartCount() {
 }
 
 function updateBadge() {
-  $("#ccount").textContent = cartCount();
+  $("#ccount").textContent = $("#mcount").textContent = cartCount();
+  $("#mcount").hidden = !cartCount();
 }
 
 function addToCart(id, n = 1) {
@@ -271,7 +272,8 @@ function shopPage(cat) {
           <h1>${state.cat === "all" ? "All products" : CATEGORIES.find((x) => x[0] === state.cat)[1]}</h1>
           <p id="rc"></p>
         </div>
-        <label>Sort
+        <button type="button" class="btn out m-only fbtn" onclick="toggleFilters()">Filters</button>
+        <label class="sortl"><span>Sort</span>
           <select id="sort" onchange="state.sort=this.value;updateList()">
             <option value="feat">Featured</option>
             <option value="lo">Price: low to high</option>
@@ -303,8 +305,10 @@ function shopPage(cat) {
             <h4>Rating</h4>
             <label><input type="checkbox" onchange="state.rated=this.checked;updateList()">Rated products only</label>
           </div>
+          <button type="button" class="btn m-only" id="show" onclick="toggleFilters()"></button>
         </aside>
         <div><div class="grid" id="list"></div></div>
+        <div class="shade" onclick="toggleFilters()"></div>
       </div>
     </div>`;
 }
@@ -324,6 +328,7 @@ function updateList() {
   if (state.sort === "rate") results.sort((a, b) => b.rating - a.rating);
 
   $("#rc").textContent = results.length + " product" + (results.length === 1 ? "" : "s");
+  $("#show").textContent = "Show " + results.length + (results.length === 1 ? " product" : " products");
   $("#list").innerHTML = results.length
     ? results.map(productCard).join("")
     : `<div class="empty">
@@ -363,7 +368,7 @@ function productPage(id) {
 
       <div class="pd">
         <div>
-          <div class="thumb">${mono(p.brand)}</div>
+          <div class="thumb">${pic(p)}</div>
           <div class="thumbs"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="buy">
@@ -373,6 +378,7 @@ function productPage(id) {
           <div class="price">${fmt(p.price)}</div>
           <div style="color:var(--muted)"><s>${fmt(OLD_PRICE(p))}</s> · 10% off</div>
           <div class="stock" style="margin-top:8px">In stock</div>
+          <div class="m-only mmeta">10% off · In stock</div>
 
           <div class="opts">
             <div>
@@ -567,8 +573,9 @@ function loginPage() {
 
   return `<div class="login">
     <div class="lp">
-      <h1>${isSignUp ? "Join TechShelf." : "Welcome back to TechShelf."}</h1>
-      <p>Sign in to track orders, save your wishlist and check out faster.</p>
+      <h1>${isSignUp ? "Join TechShelf." : `Welcome back<span class="d-only"> to TechShelf</span>.`}</h1>
+      <p class="d-only">Sign in to track orders, save your wishlist and check out faster.</p>
+      <p class="m-only">Track orders and check out faster.</p>
       <span class="pill">Up to 40% off this month</span>
     </div>
     <div class="lf">
@@ -639,6 +646,10 @@ function markNav(cat) {
   });
 }
 
+function toggleFilters() {
+  document.body.classList.toggle("fopen");
+}
+
 function route() {
   const hash = location.hash.slice(1) || "home";
   const app = $("#app");
@@ -666,6 +677,11 @@ function route() {
     state.q = "";
     $("#q").value = "";
   }
+
+  document.body.classList.remove("fopen");
+  document.body.classList.toggle("pdp", hash.startsWith("product-"));
+  const tab = hash.startsWith("product-") || hash.startsWith("shop") ? "shop" : ["cart", "login"].includes(hash) ? hash : "home";
+  document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.t === tab));
 
   window.scrollTo(0, 0);
 }

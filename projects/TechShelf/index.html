@@ -13,7 +13,7 @@
 <header>
   <div class="top">
     <a class="logo" href="#home" aria-label="TechShelf home">Tech<i>Shelf</i></a>
-    <form class="search" role="search" onsubmit="return doSearch(event)">
+    <form class="search" role="search" onsubmit="return handleSearch(event)">
       <input id="q" type="search" placeholder="Search laptops, GPUs, headsets…" aria-label="Search products">
       <button type="submit">Search</button>
     </form>
@@ -45,6 +45,7 @@
     <div class="copy"><span>© <span id="yr"></span> TechShelf. All rights reserved.</span><span>Secure payments</span></div>
   </div>
 </footer>
+<nav class="tabbar" aria-label="Main"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a><a href="#shop" data-t="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Shop</a><a href="#cart" data-t="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3l2 10h10l2-7H7M9 19h.01M17 19h.01"/></svg>Cart<span class="badge" id="mcount" hidden>0</span></a><a href="#login" data-t="login"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account</a></nav>
 <div class="toast" id="toast" role="status"></div>
 
 
