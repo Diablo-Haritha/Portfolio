@@ -33,7 +33,11 @@
   --accent-text: #0074ff;
   --accent-btn: #0074ff;
 
-  --font: 'Lucida Sans';
+  /* Fonts */
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-signature: 'Mrs Saint Delafield', cursive;
+
 }
 
 *,
@@ -47,7 +51,7 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.55 'Space Grotesk', system-ui, sans-serif;
+  font: 14px/1.55 var(--font-body);
 }
 
 a {
@@ -105,7 +109,7 @@ a {
   border-radius: 8px;
   background: var(--raised);
   font-size: 12px;
-  font-family: var(--font);
+  font-family: var(--font-display);
   font-style: oblique;
 }
 
@@ -120,7 +124,7 @@ a {
   margin: 16px 0 12px;
   font-size: 24px;
   font-weight: 500;
-  font-family: var(--font);
+  font-family: var(--font-display);
 }
 
 .socials {
@@ -166,7 +170,7 @@ a {
   padding: 8px 12px;
   border: 0;
   border-radius: 8px;
-  font: 500 14px 'Space Grotesk', sans-serif;
+  font: 500 14px var(--font-body);
   color: #fff;
   cursor: pointer;
   white-space: nowrap;
@@ -203,10 +207,10 @@ main {
 
 h1 {
   margin: 12px 0 16px;
-  font-size: 40px;
+  font-size: 50px;
   line-height: 1.2;
-  font-weight: 500;
-  font-family: 'Lucida Sans';
+  font-weight: 700;
+  font-family: var(--font-display);
 }
 
 h1 .role {
@@ -399,7 +403,7 @@ h2 i {
   border-radius: 8px;
   background: var(--raised);
   color: #fff;
-  font: 500 14px 'Space Grotesk', sans-serif;
+  font: 500 14px var(--font-body);
   cursor: pointer;
 }
 
@@ -513,7 +517,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   color: #fff;
-  font: 14px 'Space Grotesk', sans-serif;
+  font: 14px var(--font-body);
 }
 
 input::placeholder,
@@ -562,7 +566,7 @@ footer {
 }
 
 .sign span {
-  font: 32px/1 'Mrs Saint Delafield';
+  font: 32px/1 var(--font-signature);
   color: var(--text-2);
 }
 
