@@ -1,52 +1,58 @@
 /* ============================================================
-   TOKENS  (sampled from the approved mockup)
+   TOKENS — four-colour palette: brown, cream, baby blue, WhatsApp green
    ============================================================ */
 :root {
-  --cream:      #f2e8da;   /* page background */
-  --cream-2:    #f2e8da;   /* section backgrounds */
-  --sand:       #f2e8da;   /* FAQ background */
+  /* Surfaces */
+  --cream:      #f2e8da;
+  --cream-2:    #f2e8da;
+  --sand:       #f2e8da;
   --paper:      #f8f1e8;
-  --navy:       #3b2418;   /* primary brown */
-  --navy-2:     #29180f;   /* deeper brown */
-  --gold:       #8ec5ff;   /* baby-blue accent */
-  --gold-deep:  #3b2418;   /* brown text */
-  --gold-star:  #3b2418;
-  --ink-on-gold:#3b2418;
-  --gold-soft:  #f2e8da;   /* cream on dark surfaces */
+
+  /* Brown ink */
+  --navy:       #3b2418;
+  --navy-2:     #29180f;
   --ink:        #3b2418;
   --ink-soft:   #70594b;
-  --line:       rgba(59, 36, 24, 0.16);
-  --shadow:     0 1px 2px rgba(59, 36, 24, .06);
 
+  /* Baby-blue accent */
+  --gold:       #8ec5ff;
+  --gold-hover: #6eaff0;
+
+  /* Lines & shadows (brown-tinted) */
+  --line:       rgba(59, 36, 24, .16);
+  --line-soft:  rgba(59, 36, 24, .10);
+  --shadow:     0 1px 2px rgba(59, 36, 24, .06);
+  --shadow-lift: 0 8px 24px rgba(59, 36, 24, .10);
+
+  /* WhatsApp green — floating chat button only */
+  --wa:         #25D366;
+  --wa-hover:   #1da851;
+
+  /* Type */
   --font-title: 'Cormorant Garamond', Georgia, serif;
   --font-body:  'Figtree', system-ui, sans-serif;
   --font-mono:  'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --nav-h: 76px;      /* fixed bar height, never measured */
-  --header-h: 77px;   /* overwritten by script.js with the measured height */
-  --radius: 12px;
 
-  /* Type roles: labels, dense UI, UI/nav, prose, then display steps */
-  --fs-label: .8125rem;   /* 13px: eyebrows, tags, legal, hints */
-  --fs-small: .875rem;    /* 14px: spec rows, meta, small buttons */
-  --fs-ui:    .9375rem;   /* 15px: nav, buttons, card captions, secondary prose */
-  --fs-base:  1rem;       /* 16px: all running prose */
+  --fs-label: .8125rem;
+  --fs-small: .875rem;
+  --fs-ui:    .9375rem;
+  --fs-base:  1rem;
   --fs-card-title: 1.5rem;
   --fs-feature:    1.75rem;
   --fs-h2: clamp(2rem, 3.8vw, 3rem);
-  
-  /* Space: 4-unit scale, one section rhythm */
+
+  /* Space */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
   --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
   --space-section: clamp(64px, 8vw, 96px);
 
-  /* Shape and edge roles */
-  --radius-s: 8px;   /* images, inner boxes */
-  --radius-m: 12px;   /* cards (= --radius) */
-  --radius-l: 16px;   /* feature bands */
-  --line-soft: rgba(59, 36, 24, .10);
-  --gold-hover: #6eaff0;   /* deeper baby blue on hover */
-  --shadow-lift: 0 8px 24px rgba(59, 36, 24, .10);
+  /* Shape & motion */
+  --radius: 12px;
+  --radius-s: 8px;
+  --radius-l: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 76px;
+  --header-h: 77px;
 }
 
 /* ============================================================
@@ -62,7 +68,7 @@ html {
 }
 html.no-scroll, html.no-scroll body { overflow: hidden; }
 
-::selection { background: var(--gold-soft); color: var(--navy); }
+::selection { background: var(--cream); color: var(--navy); }
 html { scrollbar-color: var(--gold) var(--cream-2); }
 
 body {
@@ -77,9 +83,9 @@ a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 img { max-width: 100%; height: auto; display: block; }
 
-:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; border-radius: 4px; }
-/* gold-deep is ~2.4:1 on navy, so dark surfaces get the light gold ring */
-#contact :focus-visible, .stats-grid :focus-visible, .lightbox :focus-visible { outline-color: var(--gold-soft); }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+/* Dark surfaces get the cream ring instead */
+#contact :focus-visible, .stats-grid :focus-visible, .lightbox :focus-visible { outline-color: var(--cream); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 [id] { scroll-margin-top: calc(var(--header-h) + 12px); }
@@ -88,7 +94,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 300;
-  background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px;
+  background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 8px;
 }
 .skip-link:focus { top: 12px; }
 
@@ -109,75 +115,82 @@ p { text-wrap: pretty; }
   border-radius: 999px; cursor: pointer; border: 1.5px solid transparent;
   transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease);
 }
+
+/* Accent button — baby blue */
 .btn-gold { background: var(--gold); color: var(--navy); padding: 12px 24px; }
 .btn-gold:hover { background: var(--gold-hover); }
 .btn-gold--small { padding: 8px 20px; font-size: var(--fs-small); }
 
-.btn-navy { background: var(--navy); color: #fff; padding: 12px 24px; }
+/* Primary button — brown */
+.btn-navy { background: var(--navy); color: var(--cream); padding: 12px 24px; }
 .btn-navy:hover { background: var(--navy-2); }
+
 .btn-gold:active, .btn-navy:active, .btn-pill:active { transform: scale(.98); }
 
-.btn-pill { color: var(--gold-deep); border-color: var(--gold); padding: 8px 20px; font-size: var(--fs-small); background: transparent; }
-.btn-pill:hover { background: var(--gold); color: var(--navy); }
+/* Pill button — baby blue (email inquiries) */
+.btn-pill {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  padding: 8px 20px;
+  font-size: var(--fs-small);
+}
+.btn-pill:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  color: var(--navy);
+}
 .btn-pill--solid { width: 100%; padding: 12px 20px; }
 
 @media (pointer: coarse), (max-width: 768px) {
   .btn-pill { min-height: 44px; }
 }
 
-/* WhatsApp button + secondary email link on each card */
 .card-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .profile-card .card-actions { align-items: stretch; }
-.card-email, .faq-email {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  font-size: var(--fs-small); font-weight: 500; color: var(--gold-deep);
-  padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: transparent;
-  transition: color .15s var(--ease), text-decoration-color .15s var(--ease);
-}
-.card-email:hover, .faq-email:hover { text-decoration-color: currentColor; }
-.faq-email { display: flex; margin-top: 16px; color: var(--navy); }
-@media (pointer: coarse), (max-width: 768px) {
-  .card-email, .faq-email { min-height: 44px; }
-}
 
 /* ============================================================
    HEADER
    ============================================================ */
 .site-header {
   position: sticky; top: 0; z-index: 200;
-  background: rgba(59, 36, 24, 0.97);
+  background: rgba(59, 36, 24, .97);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
 }
-.site-header.scrolled { border-color: var(--line); box-shadow: 0 1px 2px rgba(27, 36, 48, .05); }
+.site-header.scrolled {
+  border-bottom-color: rgba(242, 232, 218, .18);
+  box-shadow: var(--shadow);
+}
 
 .nav-container { display: flex; align-items: center; justify-content: space-between; min-height: var(--nav-h); gap: 24px; }
 
 .logo { display: flex; align-items: center; gap: 12px; color: var(--cream); min-height: 44px; }
 .logo > i { font-size: 1.25rem; color: var(--gold); }
 .logo-text { font-family: var(--font-title); font-weight: 700; font-size: 1.375rem; letter-spacing: .02em; line-height: 1.05; display: flex; flex-direction: column; }
-.logo-text small { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-label); letter-spacing: .01em; color: rgba(242,232,218,.72); margin-top: 4px; }
+.logo-text small { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-label); letter-spacing: .01em; color: rgba(242, 232, 218, .72); margin-top: 4px; }
 
 .nav-links { display: flex; align-items: center; gap: 32px; }
 .nav-links a:not(.btn-gold) { font-size: var(--fs-ui); font-weight: 500; color: var(--cream); padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .15s var(--ease), color .15s var(--ease); }
 .nav-links a:not(.btn-gold):hover { color: var(--gold); }
 .nav-links a.active:not(.btn-gold) { border-bottom-color: var(--gold); }
+.nav-links .btn-gold { background: var(--gold); color: var(--navy); }
+.nav-links .btn-gold:hover { background: var(--gold-hover); }
 
 .hamburger { display: none; background: none; border: 0; font-size: 1.45rem; color: var(--cream); cursor: pointer; width: 44px; height: 44px; place-items: center; }
 
 /* ============================================================
-   FLOATING WHATSAPP
+   FLOATING WHATSAPP — the only green button on the page
    ============================================================ */
 .floating-whatsapp {
   position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 150;
   min-width: 56px; height: 56px; border-radius: 999px; padding: 0 20px 0 16px;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.375rem;
-  background: #25D366; color: #ffffff;
-  
+  background: var(--wa); color: #fff;
   transition: background-color .15s var(--ease);
 }
-.floating-whatsapp:hover { background: #1da851; }
+.floating-whatsapp:hover { background: var(--wa-hover); }
 .floating-label { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-ui); white-space: nowrap; }
 
 /* ============================================================
@@ -187,15 +200,17 @@ p { text-wrap: pretty; }
 .hero-content { position: relative; z-index: 2; display: flex; align-items: center; min-height: min(620px, 82vh); padding-block: 72px; }
 .hero-text { max-width: 600px; }
 
-.eyebrow { font-size: var(--fs-small); font-weight: 500; color: var(--gold-deep); margin-bottom: 12px; }
+.eyebrow { font-size: var(--fs-small); font-weight: 500; color: var(--navy); margin-bottom: 12px; }
 
 .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 16px; }
 .hero-sub { font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft); max-width: 34rem; margin-bottom: 32px; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-/* inquiry leads; browsing is the quieter second action */
-.hero-buttons .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-.hero-buttons .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); color: var(--navy); }
 
+/* Hero: inquiry (blue) leads; “Explore the collection” (brown) is quieter */
+.hero-buttons .btn-navy { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.hero-buttons .btn-navy:hover { background: var(--gold-hover); border-color: var(--gold-hover); color: var(--navy); }
+.hero-buttons .btn-gold { background: var(--navy); border-color: var(--navy); color: var(--cream); }
+.hero-buttons .btn-gold:hover { background: var(--navy-2); border-color: var(--navy-2); color: var(--cream); }
 
 /* Photo sits on the right and dissolves into the cream. */
 .hero-media {
@@ -232,7 +247,6 @@ p { text-wrap: pretty; }
 .gem-card h3 { font-size: var(--fs-card-title); font-weight: 600; margin-bottom: 4px; }
 .gem-note { font-size: var(--fs-ui); color: var(--ink-soft); margin-bottom: 16px; }
 
-
 /* ============================================================
    ORIGIN / HERITAGE
    ============================================================ */
@@ -254,7 +268,7 @@ p { text-wrap: pretty; }
 .origin-facts { display: grid; gap: 0; border-left: 1px solid var(--line); padding-left: 32px; }
 .origin-facts li { display: flex; align-items: center; gap: 16px; padding-block: 16px; font-size: var(--fs-base); }
 .origin-facts li + li { border-top: 1px solid var(--line); }
-.origin-facts i { color: var(--gold-deep); font-size: 1.125rem; width: 24px; text-align: center; flex: none; }
+.origin-facts i { color: var(--navy); font-size: 1.125rem; width: 24px; text-align: center; flex: none; }
 
 /* ============================================================
    CATALOG
@@ -295,6 +309,8 @@ p { text-wrap: pretty; }
   padding: var(--s-4);
   margin-top: auto;
 }
+
+/* Status badge — brown, one colour for every variant */
 .status-badge {
   position: absolute;
   top: 12px;
@@ -306,15 +322,11 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(12, 29, 47, 0.82);
+  background: rgba(59, 36, 24, .85);
   color: #fff;
   pointer-events: none;
 }
-.status-badge.status-certified { background: rgba(12, 29, 47, 0.9); }
-.status-badge.status-rare { background: rgba(125, 95, 39, 0.92); }
-.status-badge.status-collector { background: rgba(20, 41, 63, 0.9); }
-.status-badge.status-untreated { background: rgba(12, 29, 47, 0.82); }
-.status-badge.status-available { background: rgba(12, 29, 47, 0.75); }
+.status-badge.status-rare { background: var(--navy-2); }
 
 @media (hover: hover) and (pointer: fine) {
   .profile-card:hover {
@@ -351,6 +363,7 @@ p { text-wrap: pretty; }
   transform: translateY(0);
   transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .2s var(--ease), box-shadow .25s var(--ease);
 }
+
 /* ============================================================
    GUIDE
    ============================================================ */
@@ -358,7 +371,7 @@ p { text-wrap: pretty; }
 .guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .guide-box { text-align: center; padding: 8px 32px; }
 .guide-box + .guide-box { border-left: 1px solid var(--line); }
-.guide-box i { font-size: 1.125rem; color: var(--gold-deep); margin-bottom: 16px; }
+.guide-box i { font-size: 1.125rem; color: var(--navy); margin-bottom: 16px; }
 .guide-box h3 { font-size: var(--fs-card-title); margin-bottom: 8px; }
 .guide-box p { font-size: var(--fs-ui); color: var(--ink-soft); }
 
@@ -371,12 +384,12 @@ p { text-wrap: pretty; }
   background: var(--navy); border-radius: var(--radius-l); padding: var(--s-6); color: #fff;
 }
 .stat-box { display: flex; flex-direction: column; justify-content: center; text-align: center; padding: var(--s-2) var(--s-5); }
-.stat-box + .stat-box, .stats-text { border-left: 1px solid rgba(220, 199, 146, .28); }
+.stat-box + .stat-box, .stats-text { border-left: 1px solid rgba(242, 232, 218, .28); }
 .stats-text { display: flex; flex-direction: column; justify-content: center; padding-left: var(--s-6); }
-.stat-number { font-family: var(--font-title); font-weight: 600; font-size: 2.6rem; line-height: 1.1; color: var(--gold-soft); font-variant-numeric: lining-nums tabular-nums; }
-.stat-label { font-size: var(--fs-small); color: rgba(255, 255, 255, .75); }
-.stats-heading { font-size: var(--fs-feature); color: var(--gold-soft); margin-bottom: 8px; }
-.stats-text p { font-size: var(--fs-ui); line-height: 1.7; color: rgba(255, 255, 255, .8); max-width: 56ch; }
+.stat-number { font-family: var(--font-title); font-weight: 600; font-size: 2.6rem; line-height: 1.1; color: var(--cream); font-variant-numeric: lining-nums tabular-nums; }
+.stat-label { font-size: var(--fs-small); color: rgba(242, 232, 218, .75); }
+.stats-heading { font-size: var(--fs-feature); color: var(--cream); margin-bottom: 8px; }
+.stats-text p { font-size: var(--fs-ui); line-height: 1.7; color: rgba(242, 232, 218, .8); max-width: 56ch; }
 
 /* ============================================================
    FAQ
@@ -391,7 +404,7 @@ p { text-wrap: pretty; }
   padding: 16px 20px; background: none; border: 0; cursor: pointer; text-align: left;
   font-family: var(--font-body); font-size: var(--fs-base); font-weight: 600; color: var(--navy);
 }
-.faq-question i { color: var(--gold-deep); transition: transform .2s var(--ease); }
+.faq-question i { color: var(--navy); transition: transform .2s var(--ease); }
 .faq-item.active .faq-question i { transform: rotate(180deg); }
 .faq-answer { display: none; padding: 0 20px 20px; font-size: var(--fs-base); color: var(--ink-soft); }
 .faq-item.active .faq-answer { display: block; }
@@ -406,26 +419,26 @@ p { text-wrap: pretty; }
 /* ============================================================
    FOOTER
    ============================================================ */
-#contact { background: var(--navy); color: rgba(255, 255, 255, .8); padding-top: var(--s-8); }
+#contact { background: var(--navy); color: rgba(242, 232, 218, .8); padding-top: var(--s-8); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.3fr; gap: var(--s-7); padding-bottom: 48px; }
-.footer-col h3 { font-size: 1.375rem; color: var(--gold-soft); margin-bottom: 16px; }
+.footer-col h3 { font-size: 1.375rem; color: var(--cream); margin-bottom: 16px; }
 .footer-col p, .footer-col li { font-size: var(--fs-ui); line-height: 1.7; margin-bottom: 8px; }
-.footer-col i { color: var(--gold-soft); opacity: .8; margin-right: 8px; width: 16px; text-align: center; }
-.footer-col a:hover { color: var(--gold-soft); }
+.footer-col i { color: var(--cream); opacity: .8; margin-right: 8px; width: 16px; text-align: center; }
+.footer-col a:hover { color: var(--cream); }
 .footer-col li a { display: inline-block; padding-block: 4px; }
-.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); padding-block: 24px; font-size: var(--fs-label); text-align: center; color: rgba(255, 255, 255, .6); }
+.footer-bottom { border-top: 1px solid rgba(242, 232, 218, .12); padding-block: 24px; font-size: var(--fs-label); text-align: center; color: rgba(242, 232, 218, .6); }
 
 /* ============================================================
    LIGHTBOX
    ============================================================ */
-.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(12, 29, 47, .88); display: grid; place-items: center; padding: 24px; }
+.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(59, 36, 24, .88); display: grid; place-items: center; padding: 24px; }
 .lightbox[hidden] { display: none; }
 .lightbox-body { max-width: min(92vw, 760px); text-align: center; color: #fff; }
 #lightboxMedia img { max-height: 74vh; width: auto; margin-inline: auto; border-radius: var(--radius-s); }
-.lightbox-caption { font-family: var(--font-title); font-size: var(--fs-card-title); margin-top: 16px; color: var(--gold-soft); }
+.lightbox-caption { font-family: var(--font-title); font-size: var(--fs-card-title); margin-top: 16px; color: var(--cream); }
 .lightbox-hint { font-size: var(--fs-label); opacity: .65; margin-top: 4px; }
-.lightbox-close:hover { background: rgba(255, 255, 255, .12); }
-.lightbox-close { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .4); background: transparent; color: #fff; font-size: 1.2rem; cursor: pointer; }
+.lightbox-close:hover { background: rgba(242, 232, 218, .12); }
+.lightbox-close { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242, 232, 218, .4); background: transparent; color: var(--cream); font-size: 1.2rem; cursor: pointer; }
 
 /* ============================================================
    RESPONSIVE
@@ -437,8 +450,8 @@ p { text-wrap: pretty; }
   .guide-grid { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
   .guide-box:nth-child(3) { border-left: 0; }
   .stats-grid { grid-template-columns: 1fr 1fr; }
-  .stats-text { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgba(220, 199, 146, .28); margin-top: var(--s-5); padding: var(--s-5) 0 0; }
-  .stat-box:nth-child(2) { border-left: 1px solid rgba(220, 199, 146, .28); }
+  .stats-text { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgba(242, 232, 218, .28); margin-top: var(--s-5); padding: var(--s-5) 0 0; }
+  .stat-box:nth-child(2) { border-left: 1px solid rgba(242, 232, 218, .28); }
 }
 
 /* 8 featured stones: 4 columns or 2, never a 3-3-2 orphan row */
@@ -450,13 +463,13 @@ p { text-wrap: pretty; }
   .hamburger { display: grid; }
   .nav-links {
     position: fixed; inset: var(--header-h) 0 auto 0; flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--cream); padding: 12px 24px 24px; border-bottom: 1px solid var(--line);
-    box-shadow: 0 8px 24px rgba(27, 36, 48, .08);
+    background: var(--navy); padding: 12px 24px 24px; border-bottom: 1px solid rgba(242, 232, 218, .18);
+    box-shadow: 0 8px 24px rgba(59, 36, 24, .10);
     transform: translateY(-12px); opacity: 0; visibility: hidden;
     transition: transform .2s var(--ease), opacity .2s var(--ease), visibility .2s;
   }
   .nav-links.active { transform: none; opacity: 1; visibility: visible; }
-  .nav-links li a:not(.btn-gold) { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav-links li a:not(.btn-gold) { display: block; padding: 14px 0; border-bottom: 1px solid rgba(242, 232, 218, .18); }
   .nav-cta { margin-top: 16px; }
   .nav-cta .btn-gold { width: 100%; padding: 13px; }
 
@@ -483,7 +496,7 @@ p { text-wrap: pretty; }
   .guide-grid { grid-template-columns: 1fr; }
   .guide-box + .guide-box { border-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
   .stats-grid { grid-template-columns: 1fr; padding: var(--s-5); }
-  .stat-box + .stat-box, .stat-box:nth-child(2) { border-left: 0; border-top: 1px solid rgba(220, 199, 146, .28); margin-top: var(--s-3); padding-top: var(--s-4); }
+  .stat-box + .stat-box, .stat-box:nth-child(2) { border-left: 0; border-top: 1px solid rgba(242, 232, 218, .28); margin-top: var(--s-3); padding-top: var(--s-4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -492,70 +505,4 @@ p { text-wrap: pretty; }
   .faq-question i, .floating-whatsapp, .scroll-progress { transition: none; }
   .btn-gold:active, .btn-navy:active, .btn-pill:active { transform: none; }
   .profile-card { transition: none; }
-}
-
-/* ============================================================
-   CEYLVARA PALETTE OVERRIDES
-   Brown + cream foundation, baby-blue accents, WhatsApp green.
-   ============================================================ */
-.site-header { background: rgba(59, 36, 24, .97); }
-.site-header.scrolled { border-bottom-color: rgba(242, 232, 218, .18); }
-.nav-links a:not(.btn-gold) { color: var(--cream); }
-.nav-links a:not(.btn-gold):hover { color: var(--gold); }
-.nav-links a.active:not(.btn-gold) { border-bottom-color: var(--gold); }
-.logo, .hamburger { color: var(--cream); }
-.logo-text small { color: rgba(242, 232, 218, .72); }
-.nav-links { color: var(--cream); }
-.nav-links .btn-gold { background: var(--gold); color: var(--navy); }
-.nav-links .btn-gold:hover { background: var(--gold-hover); }
-
-.btn-gold, .btn-navy {
-  background: var(--gold);
-  color: var(--navy);
-}
-.btn-gold:hover, .btn-navy:hover { background: var(--gold-hover); color: var(--navy); }
-.btn-pill { color: var(--navy); border-color: var(--gold); }
-.btn-pill:hover { background: var(--gold); color: var(--navy); }
-.floating-whatsapp {
-  background: #25D366;
-  color: #ffffff;
-}
-.floating-whatsapp:hover { background: #1da851; }
-.profile-card .btn-pill,
-.card-actions .btn-pill,
-.card-actions a[href*="wa.me"],
-.card-actions a[href*="whatsapp"] {
-  background: #25D366;
-  border-color: #25D366;
-  color: #ffffff;
-}
-.profile-card .btn-pill:hover,
-.card-actions .btn-pill:hover,
-.card-actions a[href*="wa.me"]:hover,
-.card-actions a[href*="whatsapp"]:hover {
-  background: #1da851;
-  border-color: #1da851;
-  color: #ffffff;
-}
-.nav-links {
-  background-color: transparent;
-}
-@media (max-width: 768px) {
-  .nav-links {
-    background: var(--navy);
-    border-bottom-color: rgba(242, 232, 218, .18);
-  }
-  .nav-links li a:not(.btn-gold) { color: var(--cream); }
-}
-
-/* Any WhatsApp action uses the familiar WhatsApp green, regardless of button class. */
-a[data-wa] {
-  background: #25D366;
-  border-color: #25D366;
-  color: #ffffff;
-}
-a[data-wa]:hover {
-  background: #1da851;
-  border-color: #1da851;
-  color: #ffffff;
 }
