@@ -4,7 +4,7 @@
   /* ---------------------------------------------------------
      CONFIG
      --------------------------------------------------------- */
-  var WA_NUMBER = '94766609974';
+  var WA_NUMBER = '123456789';
   var DEFAULT_MSG = 'Hello! I would like to inquire about Sri Lankan gemstones.';
   var EMAIL = 'info@example.com';   // TODO: replace with your real inquiry email
   var SITE_PHONE = '+' + WA_NUMBER;
@@ -18,20 +18,14 @@
   var IMAGES = {
     hero:                'hero-sapphire-ring.jpg',
     heroFallback:        'Ceylon Royal Blue Sapphire.webp',   // used if the hero photo is missing
-    heritageMiner:       'heritage-miner.jpg',
+    heritageMiner:       'origin.jpeg',
 
     ceylonBlueSapphire:  'Ceylon Royal Blue Sapphire.webp',
     padparadscha:        'Padparadscha Sapphire.webp',
     alexandrite:         'Ceylon Alexandrite.jpg',
     starSapphire:        'Ceylon Star Sapphire.webp',
-    greenSapphire:       'Green Sapphire.png',
-    yellowSapphire:      'Yellow Sapphire.png',
     spinel:              'Natural Ceylon Spinel.jpg',
-    moonstone:           'Meetiyagoda Blue Moonstone.jpg',
-    naturalRedGarnet:    'Natural Red.jpg',
-    naturalBlueSapphire: 'Natural Blue Sapphire.jpg',
-    rhodoliteGarnet:     'Rhodolite Garnet.jpg',
-    redGarnet:           'Red Garnet.jpg'
+    moonstone:           'Meetiyagoda Blue Moonstone.jpg'
   };
 
   function imgUrl(key) {
